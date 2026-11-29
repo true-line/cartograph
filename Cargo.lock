@@ -16,7 +16,7 @@ name = "adapters-artifact-js"
 version = "0.81.0"
 dependencies = [
  "adapters-lang-ts",
- "base64 0.22.1",
+ "base64 0.23.1",
  "core-graph",
  "core-prov",
  "serde_json",
