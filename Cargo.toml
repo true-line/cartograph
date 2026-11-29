@@ -59,7 +59,7 @@ wasmtime = { version = "50.0.3", default-features = false, features = [
   "component-model-async", "threads", "stack-switching", "std", "debug",
   "compile-time-builtins", "wit-parser",
 ] }
-wasmtime-wasi = "50.0.3"
+wasmtime-wasi = "51.0.0"
 
 # Internal crates (SPEC-00 §8.1 crate map)
 app-store = { path = "crates/app-store" }
