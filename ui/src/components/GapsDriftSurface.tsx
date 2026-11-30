@@ -35,6 +35,9 @@ export interface GapsDriftSurfaceProps {
    *  takes over this seam with #113). */
   onOpenGap: (assertion: SpecAssertion) => void;
   proposalHistory?: ProposalHistoryProps;
+  /** The tab shown first. "Proposal history" is honoured only when there
+   *  is one; Home's "Review" opens it (AC-2002). */
+  initialTab?: GapsTab;
   /** Gap ids that truncate traced flows (#167): flow-blocking classes rank
    *  first. */
   flowGapIds?: string[];
@@ -56,7 +59,8 @@ export interface GapsDriftSurfaceProps {
   attested?: AttestedRecordsProps;
 }
 
-type Tab = 'lanes' | 'tiers' | 'drift' | 'proposals' | 'attested';
+export type GapsTab = 'lanes' | 'tiers' | 'drift' | 'proposals' | 'attested';
+type Tab = GapsTab;
 
 /** Stable presentational gap ids (G-01…) over the register's sorted order. */
 function gapId(index: number): string {
@@ -324,8 +328,9 @@ export function GapsDriftSurface({
   onDecideProposal,
   allowedEdgeLabels = null,
   attested,
+  initialTab = 'lanes',
 }: GapsDriftSurfaceProps) {
-  const [tab, setTab] = useState<Tab>('lanes');
+  const [tab, setTab] = useState<Tab>(initialTab === 'proposals' && !proposalHistory ? 'lanes' : initialTab);
   // Reconcile with findings_summary's own definition (#241): a gap edge
   // that touches a listed gap node supports that node's finding and never
   // doubles it, while an edge-only gap (no gap node on either end — e.g. a

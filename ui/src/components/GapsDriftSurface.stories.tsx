@@ -634,3 +634,29 @@ export const NarrowClassLabelStaysReadable: Story = {
     }
   },
 };
+
+// AC-2002: the surface can open on the proposal history, and falls back to
+// the register when there is none.
+export const OpensOnProposalHistory: Story = {
+  args: {
+    initialTab: 'proposals',
+    proposalHistory: {
+      proposals: [], loading: false, error: null, hasMore: false,
+      onRefresh: fn(), onLoadMore: fn(), onOpen: fn(),
+    },
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getByRole('tab', { name: 'Proposal history' })).toHaveAttribute('aria-selected', 'true');
+    await expect(canvas.getByRole('region', { name: 'Proposal history' })).toBeVisible();
+  },
+};
+
+export const ProposalHistoryTabNeedsAHistory: Story = {
+  args: { initialTab: 'proposals' },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.queryByRole('tab', { name: 'Proposal history' })).not.toBeInTheDocument();
+    await expect(canvas.getAllByRole('tab', { selected: true })).toHaveLength(1);
+  },
+};

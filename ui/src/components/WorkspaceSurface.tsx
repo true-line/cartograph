@@ -1,8 +1,11 @@
+import type { ReactNode } from 'react';
 import { CoverageInventory, RecordedCoverageInventory } from './CoverageInventory';
 import type { RestoredCoverage } from '../coverage';
 import { HelpTip } from './HelpTip';
 import { IngestSummaryDetails } from './IngestSummaryDetails';
 import { createRepositoryLabeler, systemDisplayName } from '../repositoryLabels';
+import { homeStatus, type HomeAction } from '../workspaceNext';
+import { TierBadge } from './TierBadge';
 import type {
   FindingsSummary,
   IngestSummary,
@@ -35,6 +38,16 @@ export interface WorkspaceSurfaceProps {
   /** Open an artifact in the Spec Workbench. */
   onOpenArtifact: () => void;
   onInvestigate?: () => void;
+  /** Agent suggestions with no decision yet in the loaded page; null when
+   *  that is not known (AC-2002). */
+  awaitingReview?: number | null;
+  /** Open the place suggestions are reviewed. Defaults to `onTriageGaps`. */
+  onReview?: () => void;
+  /** Start "Show details" open. It always starts open with no system, where
+   *  the details hold the way back to a parked project. */
+  detailsOpen?: boolean;
+  /** More detail cards, shown at the end of "Show details". */
+  children?: ReactNode;
 }
 
 /** The landing's artifact cards (handoff §Workspace): matched to the spec
@@ -64,10 +77,12 @@ function recoveryAuthority(findings: FindingsSummary, distribution: TierDistribu
   return 'Recovery: authoritative';
 }
 
-/** Post-recovery landing (handoff screenshot 01): the honest outcome — tier
- *  overall, explicit findings tally, provenance health, artifact grid with
- *  independent generation/authority badges. Every count comes from the same
- *  register summary and atlas projection the other surfaces read. */
+/** Home (AC-2002): one status sentence, one main action and the short "Next
+ *  up" path. The honest outcome of the recovery (tier overall, explicit
+ *  findings tally, provenance health, artifact grid with independent
+ *  generation/authority badges; handoff screenshot 01) sits behind "Show
+ *  details". Every count comes from the same register summary and atlas
+ *  projection the other surfaces read. */
 export function WorkspaceSurface({
   summary,
   loading = false,
@@ -83,8 +98,19 @@ export function WorkspaceSurface({
   onProvenance,
   onOpenArtifact,
   onInvestigate,
+  awaitingReview = null,
+  onReview,
+  detailsOpen = false,
+  children,
 }: WorkspaceSurfaceProps) {
   const recovered = findings !== null && findings.graph_facts > 0;
+  const home = homeStatus({ loading, recovered, missingLinks: findings?.gaps ?? 0, awaitingReview });
+  const run: Record<HomeAction, () => void> = {
+    connect: onReingest,
+    'fix-links': onTriageGaps,
+    review: onReview ?? onTriageGaps,
+    export: onOpenArtifact,
+  };
   // Registered sources name a source the graph holds no fact for, such as an
   // ingest that recovered nothing (#2471); graph membership is unchanged.
   const repoLabel = createRepositoryLabeler([
@@ -130,24 +156,85 @@ export function WorkspaceSurface({
   const overallTier = !recovered
     ? null
     : distribution.inferredWeak > 0
-      ? { label: 'InferredWeak overall', className: 'tier-inferredweak' }
+      ? { label: 'Guess overall', className: 'tier-inferredweak' }
       : distribution.inferredStrong > 0
-        ? { label: 'InferredStrong overall', className: 'tier-inferredstrong' }
+        ? { label: 'Likely overall', className: 'tier-inferredstrong' }
         : { label: 'Confirmed overall', className: 'tier-confirmed' };
 
   return (
     <section className="workspace-landing" aria-label="Workspace">
+      <div className="home-hero" data-testid="home-hero">
+        <p className="home-state">
+          <span className={`home-dot${recovered ? ' ready' : ''}`} aria-hidden="true" />
+          {recovered ? `${systemName} · ${home.state}` : home.state}
+        </p>
+        <h2 className="home-sentence">{home.sentence}</h2>
+        {home.main && (
+          <button type="button" className="home-main" onClick={run[home.main.action]}>
+            {home.main.label}
+          </button>
+        )}
+      </div>
+
+      {home.steps.length > 0 && (
+        <>
+          <h3 className="home-next-title">Next up</h3>
+          <ol className="home-steps" aria-label="Next up">
+            {home.steps.map((step, index) => (
+              <li key={step.action} className={`home-step ${step.state}`}>
+                <span className="home-step-number" aria-hidden="true">
+                  {step.state === 'done' ? (
+                    <span className="material-symbols-outlined">check</span>
+                  ) : (
+                    index + 1
+                  )}
+                </span>
+                <span className="home-step-label">{step.label}</span>
+                {step.state === 'todo' && step.action === 'fix-links' && <TierBadge tier="Gap" />}
+                {step.state === 'todo' && step.action === 'review' && <TierBadge tier="InferredWeak" producer="Agentic" />}
+                {step.note && <span className="home-step-note">{step.note}</span>}
+                <button
+                  type="button"
+                  className="home-step-link"
+                  disabled={step.state === 'locked'}
+                  aria-label={`${step.linkLabel}: ${step.label}`}
+                  title={step.state === 'locked' ? 'Do steps 1 and 2 first. Drafts can still export with the missing links marked.' : undefined}
+                  onClick={run[step.action]}
+                >
+                  {step.linkLabel}
+                  <span className="material-symbols-outlined" aria-hidden="true">
+                    arrow_forward
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ol>
+        </>
+      )}
+
+      <details className="home-details" open={detailsOpen || (!recovered && !loading) || undefined}>
+        <summary>
+          <span className="home-details-title">Show details</span>
+          {recovered && (
+            <span className="home-details-summary">
+              {distribution.total} facts · {percent(distribution.confirmed, distribution.total)} confirmed
+            </span>
+          )}
+        </summary>
+        <div className="home-details-body">
       <header className="workspace-title-row">
         <div className="workspace-title">
-          <h2>{systemName}</h2>
+          <h3>{systemName}</h3>
           {commit && <code className="commit-chip">{commit}</code>}
         </div>
-        <button type="button" onClick={onReingest}>
-          <span className="material-symbols-outlined" aria-hidden="true">
-            add
-          </span>
-          {recovered ? 'Re-ingest' : 'Connect a target'}
-        </button>
+        {recovered && (
+          <button type="button" onClick={onReingest}>
+            <span className="material-symbols-outlined" aria-hidden="true">
+              add
+            </span>
+            Re-ingest
+          </button>
+        )}
       </header>
 
       {summary?.coverage ? (
@@ -326,6 +413,9 @@ export function WorkspaceSurface({
           </ul>
         </>
       )}
+          {children}
+        </div>
+      </details>
     </section>
   );
 }
