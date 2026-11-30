@@ -1888,7 +1888,7 @@ export const WorkbenchCurationRoundTrip: Story = {
     await userEvent.click(canvas.getByRole('button', { name: 'Annotate' }));
     await waitFor(() => expect(canvas.getAllByText('Annotated').length).toBeGreaterThan(0));
     await expect(canvas.getAllByText('Confirmed by system owner').length).toBeGreaterThan(0);
-    await expect(canvas.getAllByText('Inferred (strong)').length).toBeGreaterThan(0);
+    await expect(canvas.getAllByText('Likely').length).toBeGreaterThan(0);
   },
 };
 
@@ -1972,7 +1972,7 @@ export const CuratedSectionFollowsReviewsAndExportMode: Story = {
     await expect(listed.getByRole('row', { name: /proposal:pending/ })).toHaveTextContent(
       'The record predates captured evidence, so nothing ties its evidence to stored source bytes. (legacy_record)',
     );
-    await expect(listed.getByText('Inferred (weak)')).toBeVisible();
+    await expect(listed.getByText('Guess')).toBeVisible();
     await expect(section.queryByTestId('curated-empty')).not.toBeInTheDocument();
     await expect(await sameRevision()).not.toBe(before);
 

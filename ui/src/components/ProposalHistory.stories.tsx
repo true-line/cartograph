@@ -52,7 +52,7 @@ export const PendingAndReviewedHistory: Story = {
       'Its state is listed under Curated items in the Spec Workbench.',
     );
     await expect(canvas.queryByText(/reconciliation/i)).not.toBeInTheDocument();
-    await expect(canvas.getAllByText('Inferred (weak)')).toHaveLength(2);
+    await expect(canvas.getAllByText('Guess')).toHaveLength(2);
     await userEvent.click(canvas.getByRole('button', { name: 'Review proposal' }));
     await expect(args.onOpen).toHaveBeenCalledWith(PENDING);
     await userEvent.click(canvas.getByRole('button', { name: 'Load more proposals' }));
@@ -85,7 +85,7 @@ export const MixedHistoryPreservesLegacyAndAcceptedOrigins: Story = {
     await expect(canvas.getByText(/1 retained parser span\(s\) · 1 working-tree span\(s\), unverified/)).toBeInTheDocument();
     await expect(canvas.getByText('Selection limits or omissions apply.')).toBeInTheDocument();
     await expect(canvas.getByText('Accepted')).toBeInTheDocument();
-    await expect(canvas.getAllByText('Inferred (weak)')).toHaveLength(2);
+    await expect(canvas.getAllByText('Guess')).toHaveLength(2);
   },
 };
 
@@ -110,6 +110,6 @@ export const AcceptedRecordShowsItsCuratedState: Story = {
       'The graph has changed since the proposal was made.',
     );
     // R-INT-2: the record keeps its InferredWeak badge whatever its state.
-    await expect(canvas.getAllByText('Inferred (weak)')).toHaveLength(2);
+    await expect(canvas.getAllByText('Guess')).toHaveLength(2);
   },
 };

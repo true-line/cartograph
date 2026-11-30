@@ -478,7 +478,7 @@ export const FailedBatchReviewKeepsProposalPending: Story = {
     await userEvent.click(classes.getAllByRole('button', { expanded: false })[0]);
     await userEvent.click(classes.getByRole('button', { name: /Escalate class locally \(40 instances\)/ }));
     const proposals = within(await canvas.findByRole('list', { name: 'Staged class proposals' }));
-    await expect(proposals.getAllByText('Inferred (weak)')).toHaveLength(2);
+    await expect(proposals.getAllByText('Guess')).toHaveLength(2);
     await userEvent.click(proposals.getAllByRole('button', { name: 'Accept' })[0]);
     await expect(args.onDecideProposal).toHaveBeenCalledTimes(1);
     await expect(await canvas.findByRole('alert')).toHaveTextContent('Review was not saved');
