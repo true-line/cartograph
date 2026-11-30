@@ -206,6 +206,14 @@ const FAKE_FLOW: Flow = {
   depth_limited: false,
 };
 
+/** Open a surface the rail does not list (Flows, Provenance, Jobs) from the
+ *  command palette, as a person does. */
+async function openFromPalette(canvas: ReturnType<typeof within>, label: string): Promise<void> {
+  await userEvent.click(canvas.getByRole('button', { name: 'Command palette' }));
+  const palette = within(canvas.getByRole('dialog', { name: 'Command palette' }));
+  await userEvent.click(palette.getByRole('option', { name: new RegExp(`^${label}`) }));
+}
+
 function fakeSpecViews(mode: SpecBundle['mode']): SpecViewBundle {
   return {
     mode,
@@ -1169,12 +1177,12 @@ export const ConnectedToCore: Story = {
     await expect(canvas.getByText('99')).toBeInTheDocument();
 
     // Spec Workbench lives on its own surface now.
-    await userEvent.click(canvas.getByRole('button', { name: 'Spec Workbench' }));
+    await userEvent.click(canvas.getByRole('button', { name: 'Drafts' }));
     await waitForSpecWorkbench(canvasElement);
 
     // Lifecycle round-trip (#117/#111) on the seeded queued job: cancel,
     // then retry. No creation control ships on the surface (AC-0077).
-    await userEvent.click(canvas.getByRole('button', { name: 'Jobs' }));
+    await openFromPalette(canvas, 'Jobs');
     await waitFor(() => expect(canvas.getByText('ingest-source-v1:src_11111111111111111111111111111111')).toBeInTheDocument());
     await expect(canvas.getByText('queued')).toBeInTheDocument();
     await expect(canvas.queryByRole('button', { name: /enqueue/i })).not.toBeInTheDocument();
@@ -1197,7 +1205,7 @@ export const RejectedJobActionIsVisibleWithoutChangingHistory: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await waitFor(() => expect(useAppStore.getState().backend).toBe('up'));
-    await userEvent.click(canvas.getByRole('button', { name: 'Jobs' }));
+    await openFromPalette(canvas, 'Jobs');
     const before = useAppStore.getState().jobs;
     await userEvent.click(canvas.getByRole('button', { name: 'Cancel' }));
     await waitFor(() => expect(canvas.getByRole('alert')).toHaveTextContent('execution ownership is busy'));
@@ -1217,7 +1225,7 @@ export const LegacyRunningJobCannotBecomeLiveRecovery: Story = {
     const canvas = within(canvasElement);
     await waitFor(() => expect(useAppStore.getState().backend).toBe('up'));
     const history = useAppStore.getState().jobs;
-    await userEvent.click(canvas.getByRole('button', { name: 'Jobs' }));
+    await openFromPalette(canvas, 'Jobs');
     await expect(canvas.getByText('running')).toBeVisible();
     await expect(canvas.queryByRole('button', { name: 'View live' })).not.toBeInTheDocument();
     await expect(canvasElement.querySelector('.status-bar .spinning')).not.toBeInTheDocument();
@@ -1310,7 +1318,7 @@ export const GapRowOpensEvidenceForEdgeGap: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await waitFor(() => expect(canvas.getByText('core v0.0.1')).toBeInTheDocument());
-    await userEvent.click(canvas.getByRole('button', { name: 'Gaps & Drift' }));
+    await userEvent.click(canvas.getByRole('button', { name: 'Fix links' }));
     await waitFor(() =>
       expect(canvas.getByText(/callee not statically resolvable/)).toBeInTheDocument(),
     );
@@ -1328,7 +1336,7 @@ export const EscalationRoundTrip: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await waitFor(() => expect(canvas.getByText('core v0.0.1')).toBeInTheDocument());
-    await userEvent.click(canvas.getByRole('button', { name: 'Gaps & Drift' }));
+    await userEvent.click(canvas.getByRole('button', { name: 'Fix links' }));
     await waitFor(() =>
       expect(canvas.getByText(/remote sync target computed at runtime/)).toBeInTheDocument(),
     );
@@ -1363,7 +1371,7 @@ export const FlowHopsRouteByKind: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await waitFor(() => expect(canvas.getByText('core v0.0.1')).toBeInTheDocument());
-    await userEvent.click(canvas.getByRole('button', { name: 'Flows' }));
+    await openFromPalette(canvas, 'Flows');
     await waitFor(
       () => expect(canvas.getByText('PARTIAL (1 gap)')).toBeInTheDocument(),
       LAZY_ROUTE_WAIT,
@@ -1452,19 +1460,27 @@ export const ShellNavigation: Story = {
     await userEvent.keyboard('{Meta>}3{/Meta}');
     await expect(breadcrumb().getByText('Flows')).toBeInTheDocument();
 
-    // Every rail surface renders — no dead or crashing route (handoff #2).
-    for (const label of [
-      'Workspace',
-      'Atlas',
-      'Flows',
-      'Spec Workbench',
-      'Gaps & Drift',
-      'Provenance & Eval',
-      'Jobs',
-      'Settings',
+    // Every rail step opens a rendering surface and lights itself: no dead or
+    // crashing route (handoff #2, AC-2001).
+    for (const [label, surface] of [
+      ['Home', 'Workspace'],
+      ['Fix links', 'Gaps & Drift'],
+      ['Drafts', 'Spec Workbench'],
+      ['Explore', 'Atlas'],
+      ['Ask', 'Agent Chats'],
+      ['Settings', 'Settings'],
     ]) {
       await userEvent.click(canvas.getByRole('button', { name: label }));
+      await expect(breadcrumb().getByText(surface)).toBeInTheDocument();
+      await expect(canvas.getByRole('button', { name: label })).toHaveAttribute('aria-current', 'page');
+      await expect(canvas.queryByRole('alert')).not.toBeInTheDocument();
+    }
+    // The surfaces without a rail step of their own open from the palette
+    // and light the step they belong to.
+    for (const label of ['Flows', 'Provenance & Eval', 'Jobs']) {
+      await openFromPalette(canvas, label);
       await expect(breadcrumb().getByText(label)).toBeInTheDocument();
+      await expect(canvas.getByRole('button', { name: 'Explore' })).toHaveAttribute('aria-current', 'page');
       await expect(canvas.queryByRole('alert')).not.toBeInTheDocument();
     }
 
@@ -1490,7 +1506,7 @@ export const AgentChatsDestinationPreservesInvestigationDraft: Story = {
       scope: { type: 'all' as const }, provider_mode: 'local' as const, limit_profile: 'investigation-v1' };
     useInvestigationStore.setState({ composer, pendingStart });
     await waitFor(() => expect(canvas.getByText('core v0.0.1')).toBeInTheDocument());
-    await userEvent.click(canvas.getByRole('button', { name: 'Agent Chats' }));
+    await userEvent.click(canvas.getByRole('button', { name: 'Ask' }));
     await waitFor(() => expect(canvas.getByRole('heading', { name: 'Agent Chats' })).toBeVisible());
     await expect(canvas.getByText('No saved tasks loaded.')).toBeVisible();
     await expect(useInvestigationStore.getState().composer).toEqual(composer);
@@ -1531,7 +1547,7 @@ export const ConfirmedQuickDispatchOpensExactAgentChat: Story = {
     useSavedResultNoticeStore.setState({ unread: existingUnread });
     await waitFor(() => expect(canvas.getByText('core v0.0.1')).toBeInTheDocument());
 
-    fireEvent.keyDown(canvas.getByRole('button', { name: 'Agent Chats' }), { key: ' ', code: 'Space', metaKey: true, bubbles: true });
+    fireEvent.keyDown(canvas.getByRole('button', { name: 'Ask' }), { key: ' ', code: 'Space', metaKey: true, bubbles: true });
     await userEvent.type(canvas.getByLabelText('Question'), 'Open the accepted saved task.');
     await userEvent.click(canvas.getByRole('button', { name: 'Start investigation' }));
     await expect(canvas.getByText(/outcome is uncertain/)).toBeVisible();
@@ -1540,7 +1556,7 @@ export const ConfirmedQuickDispatchOpensExactAgentChat: Story = {
     await expect(useAgentChatDockStore.getState().docks).toHaveLength(0);
     await expect(investigationRequests.filter((request) => request.command === 'start_investigation')).toHaveLength(1);
     await userEvent.click(canvas.getByRole('button', { name: 'Close quick investigation' }));
-    fireEvent.keyDown(canvas.getByRole('button', { name: 'Agent Chats' }), { key: ' ', code: 'Space', metaKey: true, bubbles: true });
+    fireEvent.keyDown(canvas.getByRole('button', { name: 'Ask' }), { key: ' ', code: 'Space', metaKey: true, bubbles: true });
     await userEvent.click(canvas.getByRole('button', { name: 'Retry same request' }));
     await waitFor(() => expect(canvas.getByRole('heading', { name: 'Agent Chats' })).toBeVisible());
     await waitFor(() => expect(investigationRequests.filter((request) => request.command === 'get_investigation_chat')).toHaveLength(1));
@@ -1574,10 +1590,10 @@ export const ConfirmedQuickDispatchOpensChatWhileDestinationIsConnected: Story =
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await waitFor(() => expect(canvas.getByText('core v0.0.1')).toBeInTheDocument());
-    await userEvent.click(canvas.getByRole('button', { name: 'Agent Chats' }));
+    await userEvent.click(canvas.getByRole('button', { name: 'Ask' }));
     await waitFor(() => expect(canvas.getByRole('heading', { name: 'Agent Chats' })).toBeVisible());
 
-    fireEvent.keyDown(canvas.getByRole('button', { name: 'Agent Chats' }), { key: ' ', code: 'Space', metaKey: true, bubbles: true });
+    fireEvent.keyDown(canvas.getByRole('button', { name: 'Ask' }), { key: ' ', code: 'Space', metaKey: true, bubbles: true });
     await userEvent.type(canvas.getByLabelText('Question'), 'Open the accepted saved task.');
     await userEvent.click(canvas.getByRole('button', { name: 'Start investigation' }));
     await waitFor(() => expect(useAgentChatDockStore.getState().docks.map((item) => item.chat.task_id)).toEqual(['inv-app-script']));
@@ -1608,7 +1624,7 @@ export const SavedChatFollowUpUsesItsValidatedParent: Story = {
       conversation_id: 'unrelated-conversation', parent_id: 'unrelated-parent' } };
     useInvestigationStore.setState({ composer });
     await waitFor(() => expect(canvas.getByText('core v0.0.1')).toBeInTheDocument());
-    await userEvent.click(canvas.getByRole('button', { name: 'Agent Chats' }));
+    await userEvent.click(canvas.getByRole('button', { name: 'Ask' }));
     await waitFor(() => expect(canvas.getByRole('heading', { name: 'Agent Chats' })).toBeVisible());
     await userEvent.click(await canvas.findByRole('button', { name: /Inspect this saved parent task/ }));
     const pane = within(await canvas.findByRole('region', { name: 'Saved chat inv-follow-up-parent' }));
@@ -1643,7 +1659,7 @@ export const CancelledParentFollowUpOpensStandaloneQuickDispatch: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await waitFor(() => expect(canvas.getByText('core v0.0.1')).toBeInTheDocument());
-    await userEvent.click(canvas.getByRole('button', { name: 'Agent Chats' }));
+    await userEvent.click(canvas.getByRole('button', { name: 'Ask' }));
     await userEvent.click(await canvas.findByRole('button', { name: /Inspect this saved parent task/ }));
     const pane = within(await canvas.findByRole('region', { name: 'Saved chat inv-follow-up-parent' }));
     await userEvent.click(pane.getByRole('button', { name: 'Follow-up task' }));
@@ -1663,7 +1679,7 @@ export const CancelledParentFollowUpOpensStandaloneQuickDispatch: Story = {
     await expect(canvas.getByLabelText('Question')).toHaveValue('');
 
     await userEvent.click(canvas.getByRole('button', { name: 'Close quick investigation' }));
-    await userEvent.click(canvas.getByRole('button', { name: 'Agent Chats' }));
+    await userEvent.click(canvas.getByRole('button', { name: 'Ask' }));
     await userEvent.click(await canvas.findByRole('button', { name: /Inspect this saved parent task/ }));
     const retryPane = within(await canvas.findByRole('region', { name: 'Saved chat inv-follow-up-parent' }));
     await userEvent.click(retryPane.getByRole('button', { name: 'Follow-up task' }));
@@ -1693,7 +1709,7 @@ export const SavedResultNoticeOpensExactChatWithoutChangingComposer: Story = {
     savedNoticeChat: savedNoticeChat(noticedTaskId, noticedQuestion) }),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const rail = () => canvas.getByRole('button', { name: 'Agent Chats' });
+    const rail = () => canvas.getByRole('button', { name: 'Ask' });
     const badge = () => rail().querySelector('.nav-saved-result-badge');
     await expect(badge()).toBeNull();
     const initial = useInvestigationStore.getState();
@@ -1845,7 +1861,7 @@ export const AtlasNodeToEvidence: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await waitFor(() => expect(canvas.getByText('core v0.0.1')).toBeInTheDocument());
-    await userEvent.click(canvas.getByRole('button', { name: 'Atlas' }));
+    await userEvent.click(canvas.getByRole('button', { name: 'Explore' }));
     await waitFor(
       () =>
         expect(within(canvas.getByLabelText('Confidence legend')).getByRole('status')).toHaveTextContent(
@@ -1880,7 +1896,7 @@ export const WorkbenchCurationRoundTrip: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await waitFor(() => expect(canvas.getByText('core v0.0.1')).toBeInTheDocument());
-    await userEvent.click(canvas.getByRole('button', { name: 'Spec Workbench' }));
+    await userEvent.click(canvas.getByRole('button', { name: 'Drafts' }));
     await waitForSpecWorkbench(canvasElement);
     await userEvent.click(canvas.getByRole('button', { name: /Architecture decisions/ }));
     await expect(canvas.getByText(FAKE_INFERRED.summary)).toBeInTheDocument();
@@ -1920,10 +1936,10 @@ export const ClearGraphPreservesJobs: Story = {
 
     // The seeded job exists, then clear the graph from Workspace: the
     // durable job spine must survive a graph clear.
-    await userEvent.click(canvas.getByRole('button', { name: 'Jobs' }));
+    await openFromPalette(canvas, 'Jobs');
     await waitFor(() => expect(canvas.getByText('ingest-source-v1:src_11111111111111111111111111111111')).toBeInTheDocument());
 
-    await userEvent.click(canvas.getByRole('button', { name: 'Workspace' }));
+    await userEvent.click(canvas.getByRole('button', { name: 'Home' }));
     await userEvent.click(canvas.getByRole('button', { name: 'Clear system' }));
     await userEvent.click(canvas.getByRole('button', { name: 'Confirm clear' }));
     await waitFor(() => expect(canvas.getByTestId('graph-node-count')).toHaveTextContent('0'));
@@ -1932,7 +1948,7 @@ export const ClearGraphPreservesJobs: Story = {
     await useAppStore.getState().refresh();
     await expect(breadcrumb.getByText('No system')).toBeVisible();
 
-    await userEvent.click(canvas.getByRole('button', { name: 'Jobs' }));
+    await openFromPalette(canvas, 'Jobs');
     await expect(canvas.getByText('ingest-source-v1:src_11111111111111111111111111111111')).toBeInTheDocument();
   },
 };
@@ -1948,7 +1964,7 @@ export const CuratedSectionFollowsReviewsAndExportMode: Story = {
     installFakeCore({ staged: [stagedFixture('proposal:pending')] });
     await useAppStore.getState().loadStagedProposals();
     await useAppStore.getState().reloadSpec();
-    await userEvent.click(canvas.getByRole('button', { name: 'Spec Workbench' }));
+    await userEvent.click(canvas.getByRole('button', { name: 'Drafts' }));
     const section = within(await canvas.findByRole('region', { name: 'Curated items' }));
     const sameRevision = async () => {
       const state = useAppStore.getState();
@@ -1999,7 +2015,7 @@ export const SavedProposalReviewResumesAfterUiReset: Story = {
     useAppStore.setState({ escalation: null, stagedProposals: [], stagedNextCursor: null });
     await useAppStore.getState().loadStagedProposals();
     await useAppStore.getState().reloadSpec();
-    await userEvent.click(canvas.getByRole('button', { name: 'Gaps & Drift' }));
+    await userEvent.click(canvas.getByRole('button', { name: 'Fix links' }));
     await userEvent.click(canvas.getByRole('tab', { name: 'Proposal history' }));
     await expect(canvas.getByText('Pending review')).toBeInTheDocument();
     // AC-0655: the accepted record shows the state the curated read gave it.
@@ -2204,13 +2220,14 @@ export const InvestigationWorkspaceCloudHistoryAndJobs: Story = {
 
     // Refresh Jobs from the host, then follow its opaque association to the same task.
     await useAppStore.getState().refresh();
-    await userEvent.click(canvas.getByRole('button', { name: 'Jobs' }));
+    await openFromPalette(canvas, 'Jobs');
     await userEvent.click(canvas.getByRole('button', { name: 'View investigation' }));
     await waitFor(() => expect(canvas.getByText('A local stock guard is present')).toBeVisible());
     await expect(useInvestigationStore.getState().selectedId).toBe('inv-app-script');
     await expect(JSON.stringify(useInvestigationStore.getState().result)).toBe(savedResult);
     await expect(canvas.queryByRole('button', { name: /^(Retry|Resume)$/ })).not.toBeInTheDocument();
-    await expect(canvas.getByRole('button', { name: 'Workspace' })).toHaveAttribute('aria-current', 'page');
+    // Investigations belongs to the Ask step (AC-2001).
+    await expect(canvas.getByRole('button', { name: 'Ask' })).toHaveAttribute('aria-current', 'page');
   },
 };
 
@@ -2308,7 +2325,7 @@ export const InspectionFollowUpSurvivesSourceSelectionNavigation: Story = {
     await userEvent.selectOptions(canvas.getByLabelText('Hops'), '2');
     const question = 'Inspect this newly selected source in the follow-up.';
     await userEvent.type(canvas.getByLabelText('Follow-up question'), question);
-    await userEvent.click(canvas.getByRole('button', { name: 'Workspace' }));
+    await userEvent.click(canvas.getByRole('button', { name: 'Home' }));
     const endpoints = canvas.getByRole('heading', { name: 'Endpoints' }).closest('section') as HTMLElement;
     await userEvent.click(await within(endpoints).findByRole('button', { name: /GET \/users/ }));
     await userEvent.selectOptions(await canvas.findByLabelText('Captured cited range'), '0');
@@ -2345,7 +2362,7 @@ export const NextPromptCapturedSourceBecomesCompletionObligation: Story = {
     await useInvestigationStore.getState().loadCatalog();
     await userEvent.selectOptions(await canvas.findByLabelText('Specialist version'), 'domain-analyst@10');
     await expect(canvas.getByLabelText('Specialist version')).toHaveValue('domain-analyst@10');
-    await userEvent.click(canvas.getByRole('button', { name: 'Workspace' }));
+    await userEvent.click(canvas.getByRole('button', { name: 'Home' }));
     const endpoints = canvas.getByRole('heading', { name: 'Endpoints' }).closest('section') as HTMLElement;
     await userEvent.click(await within(endpoints).findByRole('button', { name: /GET \/users/ }));
     await userEvent.selectOptions(await canvas.findByLabelText('Captured cited range'), '0');
@@ -2379,7 +2396,7 @@ export const InlineReplyUsesItsValidatedPane: Story = {
     const composer = { ...useInvestigationStore.getState().composer, question: 'Preserve the full composer' };
     useInvestigationStore.setState({ composer });
     await waitFor(() => expect(canvas.getByText('core v0.0.1')).toBeInTheDocument());
-    await userEvent.click(canvas.getByRole('button', { name: 'Agent Chats' }));
+    await userEvent.click(canvas.getByRole('button', { name: 'Ask' }));
     await userEvent.click(await canvas.findByRole('button', { name: /Parent for inline reply/ }));
     let pane = within(await canvas.findByRole('region', { name: 'Saved chat inv-inline-parent' }));
     await userEvent.click(pane.getByRole('button', { name: 'Reply here' }));
@@ -2456,7 +2473,7 @@ export const InlineReplySupersededCaptureSurvivesOldClose: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await waitFor(() => expect(canvas.getByText('core v0.0.1')).toBeInTheDocument());
-    await userEvent.click(canvas.getByRole('button', { name: 'Agent Chats' }));
+    await userEvent.click(canvas.getByRole('button', { name: 'Ask' }));
     for (const id of ['A', 'B']) {
       await userEvent.click(canvas.getByRole('button', { name: new RegExp(`Inline parent ${id}`) }));
       await canvas.findByRole('region', { name: `Saved chat inline-${id.toLowerCase()}` });
@@ -2497,7 +2514,7 @@ export const InlineReplySurvivesConversationGrouping: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await waitFor(() => expect(canvas.getByText('core v0.0.1')).toBeInTheDocument());
-    await userEvent.click(canvas.getByRole('button', { name: 'Agent Chats' }));
+    await userEvent.click(canvas.getByRole('button', { name: 'Ask' }));
     await userEvent.click(await canvas.findByRole('button', { name: /Branch child to reply to/ }));
     const pane = canvas.getByRole('region', { name: 'Saved chat branch-child' });
     await userEvent.click(canvas.getByRole('button', { name: /Unrelated saved exchange/ }));
@@ -2531,7 +2548,7 @@ export const ChatSearchPreservesInlineReply: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await waitFor(() => expect(canvas.getByText('core v0.0.1')).toBeInTheDocument());
-    await userEvent.click(canvas.getByRole('button', { name: 'Agent Chats' }));
+    await userEvent.click(canvas.getByRole('button', { name: 'Ask' }));
     await userEvent.click(await canvas.findByRole('button', { name: /Parent for inline reply/ }));
     const pane = within(await canvas.findByRole('region', { name: 'Saved chat inv-inline-parent' }));
     await userEvent.click(pane.getByRole('button', { name: 'Reply here' }));
@@ -2568,7 +2585,7 @@ export const ChatSearchPreservesInlineReply: Story = {
     await expect(useInvestigationStore.getState().pendingStart).toEqual(pending);
     await expect(canvasElement.querySelector('[data-reply-task="inv-inline-parent"]')).toBe(host);
     await expect(investigationRequests.filter((item) => item.command === 'start_investigation')).toHaveLength(1);
-    await userEvent.click(canvas.getByRole('button', { name: 'Workspace' }));
+    await userEvent.click(canvas.getByRole('button', { name: 'Home' }));
     fireEvent.keyDown(canvasElement, { key: 'f', ctrlKey: true, bubbles: true });
     await expect(canvas.queryByRole('dialog', { name: 'Search open and saved chats' })).not.toBeInTheDocument();
   },
@@ -2580,7 +2597,7 @@ export const PaneLayoutPreservesInlineReply: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await waitFor(() => expect(canvas.getByText('core v0.0.1')).toBeInTheDocument());
-    await userEvent.click(canvas.getByRole('button', { name: 'Agent Chats' }));
+    await userEvent.click(canvas.getByRole('button', { name: 'Ask' }));
     await userEvent.click(await canvas.findByRole('button', { name: /Parent for inline reply/ }));
     const pane = canvas.getByRole('region', { name: 'Saved chat inv-inline-parent' });
     await userEvent.click(within(pane).getByRole('button', { name: 'Reply here' }));
@@ -2631,7 +2648,7 @@ export const LocalCheckPreservesInlineReply: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await waitFor(() => expect(canvas.getByText('core v0.0.1')).toBeInTheDocument());
-    await userEvent.click(canvas.getByRole('button', { name: 'Agent Chats' }));
+    await userEvent.click(canvas.getByRole('button', { name: 'Ask' }));
     await userEvent.click(await canvas.findByRole('button', { name: /Parent for inline reply/ }));
     const pane = within(await canvas.findByRole('region', { name: 'Saved chat inv-inline-parent' }));
     await userEvent.click(pane.getByRole('button', { name: 'Reply here' }));
@@ -2645,8 +2662,8 @@ export const LocalCheckPreservesInlineReply: Story = {
     await expect(reply.getByLabelText('Question')).toHaveValue('Retain this parent and draft.');
     expect(canvasElement.querySelector('[data-reply-task="inv-inline-parent"]')).toBe(host);
     expect(useInvestigationStore.getState().pendingStart).toBe(pending);
-    await userEvent.click(canvas.getByRole('button', { name: 'Workspace' }));
-    await userEvent.click(canvas.getByRole('button', { name: 'Agent Chats' }));
+    await userEvent.click(canvas.getByRole('button', { name: 'Home' }));
+    await userEvent.click(canvas.getByRole('button', { name: 'Ask' }));
     finish('metadata_received');
     await expect(canvas.getByText('Local API not checked.')).toBeVisible();
     expect(canvas.queryByText('Last local check: successful metadata response.')).toBeNull();
