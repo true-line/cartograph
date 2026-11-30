@@ -82,7 +82,7 @@ async function selectAndGenerate(canvasElement: HTMLElement) {
   await userEvent.click(await canvas.findByRole('button', { name }, { timeout: 5_000 }));
   await userEvent.click(canvas.getByRole('button', { name: 'Add selected fact to packet' }));
   await waitFor(() => expect(useWorkPacketStore.getState().facts).toEqual(packetRequestFixture.facts));
-  await userEvent.click(canvas.getByRole('button', { name: 'Spec Workbench' }));
+  await userEvent.click(canvas.getByRole('button', { name: 'Drafts' }));
   await canvas.findByRole('heading', { name: 'Spec Workbench' }, { timeout: 5_000 });
   for (const artifact of packetRequestFixture.artifacts) {
     const preview = packetBundleFixture.artifacts.find((item) => item.id === artifact.id)!;
@@ -202,7 +202,7 @@ export const ArtifactSelectionUsesRenderedModeAfterRacingRequests: Story = {
   // AC-0248: delayed mode responses never rebind the artifact shown in the workbench.
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await userEvent.click(canvas.getByRole('button', { name: 'Spec Workbench' }));
+    await userEvent.click(canvas.getByRole('button', { name: 'Drafts' }));
     await canvas.findByRole('heading', { name: 'Spec Workbench' }, { timeout: 5_000 });
     const renderedMode = packetBundleFixture.mode;
     const otherMode = renderedMode === 'verified-only' ? 'best-effort' : 'verified-only';

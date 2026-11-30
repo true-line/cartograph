@@ -16,36 +16,55 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+// AC-2001: five named steps, then the palette launcher and Settings.
 export const AllSurfaces: Story = {
   play: async ({ canvasElement, args }) => {
     const canvas = within(canvasElement);
-    // Every icon-only control is reachable by accessible name (handoff #4).
-    for (const label of [
-      'Workspace',
-      'Atlas',
-      'Flows',
-      'Spec Workbench',
-      'Gaps & Drift',
-      'Provenance & Eval',
-      'Jobs',
-      'Settings',
-      'Agent Chats',
-      'Command palette',
-    ]) {
-      await expect(canvas.getByRole('button', { name: label })).toBeInTheDocument();
+    const names = within(canvas.getByRole('navigation', { name: 'Primary surfaces' }))
+      .getAllByRole('button')
+      .map((button) => button.getAttribute('aria-label') ?? button.textContent);
+    await expect(names).toEqual(['Home', 'Fix links', 'Drafts', 'Explore', 'Ask', 'Command palette', 'Settings']);
+    // Each destination shows its name as text, not only as a tooltip.
+    for (const label of ['Home', 'Fix links', 'Drafts', 'Explore', 'Ask', 'Settings']) {
+      const button = canvas.getByRole('button', { name: label });
+      await expect(within(button).getByText(label)).toBeVisible();
+      const bounds = within(button).getByText(label).getBoundingClientRect();
+      const parent = button.getBoundingClientRect();
+      expect(bounds.left).toBeGreaterThanOrEqual(parent.left);
+      expect(bounds.right).toBeLessThanOrEqual(parent.right);
     }
-    await expect(canvas.getByRole('button', { name: 'Agent Chats' })).not.toHaveAttribute('aria-describedby');
+    await expect(canvas.getByRole('button', { name: 'Ask' })).not.toHaveAttribute('aria-describedby');
     await expect(canvasElement.querySelector('.nav-saved-result-badge')).toBeNull();
-    // The active surface is exposed as the current page.
-    await expect(canvas.getByRole('button', { name: 'Workspace' })).toHaveAttribute(
-      'aria-current',
-      'page',
-    );
+    // The active destination is exposed as the current page.
+    await expect(canvas.getByRole('button', { name: 'Home' })).toHaveAttribute('aria-current', 'page');
 
-    await userEvent.click(canvas.getByRole('button', { name: 'Atlas' }));
-    await expect(args.onNavigate).toHaveBeenCalledWith('atlas');
+    const opens: Array<[string, string]> = [
+      ['Home', 'workspace'],
+      ['Fix links', 'gaps'],
+      ['Drafts', 'spec'],
+      ['Explore', 'atlas'],
+      ['Ask', 'agent-chats'],
+      ['Settings', 'settings'],
+    ];
+    for (const [label, view] of opens) {
+      await userEvent.click(canvas.getByRole('button', { name: label }));
+      await expect(args.onNavigate).toHaveBeenLastCalledWith(view);
+    }
     await userEvent.click(canvas.getByRole('button', { name: 'Command palette' }));
     await expect(args.onOpenPalette).toHaveBeenCalled();
+  },
+};
+
+// AC-2001: Settings sits at the bottom of the rail, apart from the path.
+export const SettingsSitsAtTheBottom: Story = {
+  decorators: [(Story) => <div style={{ height: 600 }}><Story /></div>],
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const ask = canvas.getByRole('button', { name: 'Ask' }).getBoundingClientRect();
+    const settings = canvas.getByRole('button', { name: 'Settings' }).getBoundingClientRect();
+    const rail = canvas.getByRole('navigation', { name: 'Primary surfaces' }).getBoundingClientRect();
+    expect(settings.top - ask.bottom).toBeGreaterThan(60);
+    expect(rail.bottom - settings.bottom).toBeLessThan(24);
   },
 };
 
@@ -53,13 +72,8 @@ export const AtlasActive: Story = {
   args: { active: 'atlas' },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getByRole('button', { name: 'Atlas' })).toHaveAttribute(
-      'aria-current',
-      'page',
-    );
-    await expect(canvas.getByRole('button', { name: 'Workspace' })).not.toHaveAttribute(
-      'aria-current',
-    );
+    await expect(canvas.getByRole('button', { name: 'Explore' })).toHaveAttribute('aria-current', 'page');
+    await expect(canvas.getByRole('button', { name: 'Home' })).not.toHaveAttribute('aria-current');
   },
 };
 
@@ -67,7 +81,7 @@ export const AtlasActive: Story = {
 export const KnownUnreadSavedResults: Story = {
   args: { active: 'agent-chats', knownUnreadSavedResults: SAVED_RESULT_NOTICE_LIMIT, unreadChecksIncomplete: false },
   play: async ({ canvasElement, args }) => {
-    const button = within(canvasElement).getByRole('button', { name: 'Agent Chats' });
+    const button = within(canvasElement).getByRole('button', { name: 'Ask' });
     const badge = button.querySelector<HTMLElement>('.nav-saved-result-badge')!;
     const count = args.knownUnreadSavedResults ?? 0;
     await expect(badge.textContent).toBe(`${count || ''}${args.unreadChecksIncomplete ? '?' : ''}`);

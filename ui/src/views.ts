@@ -1,5 +1,6 @@
 /** Primary surfaces of the IDE shell. The first eight remain the stable
- *  ⌘1–⌘8 destinations; later surfaces are reachable from the rail/palette. */
+ *  Cmd/Ctrl+1–8 destinations and every one is in the command palette. The
+ *  rail shows the shorter labelled path in `RAIL_ITEMS`. */
 
 export type SurfaceView =
   | 'workspace'
@@ -72,7 +73,59 @@ export function surfaceLabel(view: SurfaceView): string {
   );
 }
 
-/** The rail surface to highlight for a view (ingest flow lights Workspace). */
+/** One labelled destination on the left rail (AC-2001). */
+export interface RailItem {
+  /** The view the item opens. */
+  id: SurfaceView;
+  label: string;
+  /** Material Symbols Outlined glyph name. */
+  icon: string;
+  /** One-line purpose, shown as the tooltip. */
+  hint: string;
+  /** Every view that lights this item, the opened one included. */
+  views: readonly SurfaceView[];
+}
+
+/** The main path, in the order a person works through it. The surfaces an
+ *  item does not open directly stay reachable from the command palette and
+ *  their Ctrl/Cmd+number shortcuts. */
+export const RAIL_ITEMS: readonly RailItem[] = [
+  {
+    id: 'workspace',
+    label: 'Home',
+    icon: 'home',
+    hint: 'Where things stand and what to do next',
+    views: ['workspace', 'connect', 'preflight', 'recover'],
+  },
+  { id: 'gaps', label: 'Fix links', icon: 'link_off', hint: 'Missing links that need you', views: ['gaps'] },
+  { id: 'spec', label: 'Drafts', icon: 'description', hint: 'Read and review the recovered documents', views: ['spec', 'packets'] },
+  {
+    id: 'atlas',
+    label: 'Explore',
+    icon: 'map',
+    hint: 'The map, flows, sources and activity',
+    views: ['atlas', 'flows', 'prov', 'jobs'],
+  },
+  {
+    id: 'agent-chats',
+    label: 'Ask',
+    icon: 'chat',
+    hint: 'Ask an agent and read saved answers',
+    views: ['agent-chats', 'investigations'],
+  },
+] as const;
+
+/** Settings sits apart, at the bottom of the rail. */
+export const RAIL_SETTINGS: RailItem = {
+  id: 'settings',
+  label: 'Settings',
+  icon: 'settings',
+  hint: 'Privacy, AI providers and preferences',
+  views: ['settings'],
+};
+
+/** The rail item to highlight for a view: the view its item opens. A view on
+ *  no item (Help) lights nothing. */
 export function railSurface(view: SurfaceView): SurfaceView {
-  return view in INGEST_LABELS || view === 'investigations' ? 'workspace' : view === 'packets' ? 'spec' : view;
+  return [...RAIL_ITEMS, RAIL_SETTINGS].find((item) => item.views.includes(view))?.id ?? view;
 }

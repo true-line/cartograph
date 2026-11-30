@@ -91,12 +91,17 @@ they are visible.
 
 Present on every surface:
 
-- **Left rail** with the primary surfaces. The first eight are `Cmd+1`–`Cmd+8`
-  on macOS, `Ctrl+1`–`Ctrl+8` on Windows.
+- **Left rail** with five named steps in working order: **Home**
+  (Workspace), **Fix links** (Gaps & Drift), **Drafts** (Spec Workbench),
+  **Explore** (Atlas) and **Ask** (Agent Chats), each with its name under
+  its icon. **Settings** sits at the bottom, below the command palette
+  launcher. Flows, Provenance & Eval and Jobs light Explore and open from
+  the palette or their shortcut. The first eight surfaces keep
+  `Cmd+1`–`Cmd+8` on macOS and `Ctrl+1`–`Ctrl+8` on Windows.
 - **Header** with breadcrumb, the loaded system's name and the Help entry.
 - **Status bar** with the egress figure and background activity.
-- **Command palette** (`Cmd+K` / `Ctrl+K`): navigation only, to the rail
-  surfaces, Investigations and Help. It runs no other commands and does not
+- **Command palette** (`Cmd+K` / `Ctrl+K`): navigation only, to the nine
+  primary surfaces, Investigations and Help. It runs no other commands and does not
   list the ingest steps or Agent work packets.
 - **Evidence drawer**: opens from any fact, read-only.
 - **Legend popover**: the tier and shape key.
@@ -145,7 +150,7 @@ dialog, and the **evidence drawer**.
 5. Land on Workspace: outcome, coverage, provenance health.
 
 Design note: this is the first impression and today runs as three routed
-views that light the Workspace rail item rather than a visible step flow.
+views that light the Home rail item rather than a visible step flow.
 
 ### J2. Understand the system
 
@@ -250,8 +255,8 @@ Observed from the code and help, for the designer to weigh:
 - Investigations and Agent Chats read the same saved history from two
   surfaces, and quick dispatch is a third entry point.
 - The ingest flow (Connect, Preflight, Recover) is not on the rail; it lights
-  Workspace.
+  Home.
 - Agent work packets are reachable but not a rail surface; the rail lights
-  Spec for them.
+  Drafts for them.
 - Many panels state limits and caveats in long inline text (see the help
   pages), which the UI repeats.
