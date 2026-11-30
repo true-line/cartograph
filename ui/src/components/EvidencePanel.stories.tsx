@@ -174,7 +174,7 @@ export const DeterministicInferredNamesItsTierAndScrollsToSpan: Story = {
     await expect(canvas.getByText(/Why this is Inferred: Produced by deterministic static analysis/)).toBeInTheDocument();
     await expect(canvas.queryByText(/semantic tier|agentic tier/)).toBeNull();
     await userEvent.click(canvas.getByText('Why this tier?'));
-    await expect(canvas.getByText(/static analysis \(T0\).*Inferred \(strong\)/)).toBeInTheDocument();
+    await expect(canvas.getByText(/static analysis \(T0\).*Likely:/)).toBeInTheDocument();
     await expect(canvas.getByText('producer not recorded')).toBeInTheDocument();
     const scrolled = (window as unknown as { __scrolled: Element[] }).__scrolled;
     await expect(scrolled.some((element) => element.tagName === 'MARK')).toBe(true);

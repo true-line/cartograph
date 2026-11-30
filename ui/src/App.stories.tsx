@@ -1320,9 +1320,9 @@ export const GapRowOpensEvidenceForEdgeGap: Story = {
     await waitFor(() => expect(canvas.getByText('core v0.0.1')).toBeInTheDocument());
     await userEvent.click(canvas.getByRole('button', { name: 'Fix links' }));
     await waitFor(() =>
-      expect(canvas.getByText(/callee not statically resolvable/)).toBeInTheDocument(),
+      expect(canvas.getByText(/callee not statically resolvable/, { selector: '.register-text' })).toBeInTheDocument(),
     );
-    await userEvent.click(canvas.getByText(/callee not statically resolvable/));
+    await userEvent.click(canvas.getByText(/callee not statically resolvable/, { selector: '.register-text' }));
     await waitFor(() => {
       const mark = canvasElement.querySelector('.evidence-source mark');
       expect(mark?.textContent).toBe(SPAN_TEXT);
@@ -1338,10 +1338,10 @@ export const EscalationRoundTrip: Story = {
     await waitFor(() => expect(canvas.getByText('core v0.0.1')).toBeInTheDocument());
     await userEvent.click(canvas.getByRole('button', { name: 'Fix links' }));
     await waitFor(() =>
-      expect(canvas.getByText(/remote sync target computed at runtime/)).toBeInTheDocument(),
+      expect(canvas.getByText(/remote sync target computed at runtime/, { selector: '.register-text' })).toBeInTheDocument(),
     );
 
-    await userEvent.click(canvas.getByText(/remote sync target computed at runtime/));
+    await userEvent.click(canvas.getByText(/remote sync target computed at runtime/, { selector: '.register-text' }));
     await waitFor(() =>
       expect(
         canvas.getByRole('dialog', { name: /remote sync target/i }),

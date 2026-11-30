@@ -8,19 +8,19 @@ describe('evidence drawer tier explanation', () => {
     const text = whyTier('InferredWeak', 'Semantic');
     expect(text).toMatch(/semantic tier \(T2\)/);
     expect(text).not.toMatch(/agentic/);
-    expect(text).toMatch(/Inferred \(weak\)/);
+    expect(text).toMatch(/Guess:/);
   });
 
   it('calls a dynamic inferred fact observed execution, not static analysis', () => {
     const text = whyTier('InferredStrong', 'Dynamic');
     expect(text).toMatch(/observed execution \(T1\)/);
     expect(text).not.toMatch(/static analysis|semantic|agentic/);
-    expect(text).toMatch(/Inferred \(strong\)/);
+    expect(text).toMatch(/Likely:/);
   });
 
   it('keeps deterministic and agentic producers distinct from confidence', () => {
-    expect(whyTier('InferredStrong', 'Deterministic')).toMatch(/static analysis \(T0\).*Inferred \(strong\)/);
-    expect(whyTier('InferredWeak', 'Agentic')).toMatch(/agentic tier \(T3\).*Inferred \(weak\)/);
+    expect(whyTier('InferredStrong', 'Deterministic')).toMatch(/static analysis \(T0\).*Likely:/);
+    expect(whyTier('InferredWeak', 'Agentic')).toMatch(/agentic tier \(T3\).*Guess:/);
     expect(whyTier('Confirmed', 'Deterministic')).toMatch(/Confirmed: proven outright/);
   });
 

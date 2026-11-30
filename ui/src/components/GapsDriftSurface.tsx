@@ -11,6 +11,7 @@ import {
 } from '../gapClasses';
 import { HelpTip } from './HelpTip';
 import { TierBadge } from './TierBadge';
+import { FixLinksQueue } from './FixLinksQueue';
 import { ProposalHistory, type ProposalHistoryProps } from './ProposalHistory';
 import { AttestedRecords, type AttestedRecordsProps } from './AttestedRecords';
 import type {
@@ -57,6 +58,10 @@ export interface GapsDriftSurfaceProps {
   /** Attested answers to Gaps (ADR-0090, AC-1081). A Gap they answer stays
    *  listed and counted in the lanes. */
   attested?: AttestedRecordsProps;
+  /** Start the register ("Show details") open. It is collapsed under the
+   *  Fix links queue by default, and open when a tab other than the lanes
+   *  is asked for (AC-2003). */
+  registerOpen?: boolean;
 }
 
 export type GapsTab = 'lanes' | 'tiers' | 'drift' | 'proposals' | 'attested';
@@ -312,7 +317,10 @@ function GapClassRows({
   );
 }
 
-/** Gaps & Drift register (handoff screenshot 05): the honest slice the
+/** Fix links (AC-2003): the missing links as a one-at-a-time queue, with
+ *  the full register behind "Show details".
+ *
+ *  Gaps & Drift register (handoff screenshot 05): the honest slice the
  *  deterministic core could not confirm. The three lanes never conflate —
  *  a System Gap gets a Resolution Strategy; unsupported and no-evidence
  *  findings are tool limitations, explicitly not gaps (R-INT-4). */
@@ -329,6 +337,7 @@ export function GapsDriftSurface({
   allowedEdgeLabels = null,
   attested,
   initialTab = 'lanes',
+  registerOpen = false,
 }: GapsDriftSurfaceProps) {
   const [tab, setTab] = useState<Tab>(initialTab === 'proposals' && !proposalHistory ? 'lanes' : initialTab);
   // Reconcile with findings_summary's own definition (#241): a gap edge
@@ -365,6 +374,26 @@ export function GapsDriftSurface({
 
   return (
     <section className="register-surface" aria-label="Gap and Drift register">
+      <FixLinksQueue
+        gaps={[...systemGaps, ...backlogGaps]}
+        proposals={proposalHistory?.proposals}
+        onOpenGap={onOpenGap}
+        onDecideProposal={onDecideProposal}
+        onOpenProposal={proposalHistory?.onOpen}
+        proposalsComplete={!proposalHistory || (!proposalHistory.hasMore && !proposalHistory.loading && !proposalHistory.error)}
+        onLoadProposals={proposalHistory && (proposalHistory.hasMore ? proposalHistory.onLoadMore : proposalHistory.onRefresh)}
+        allowedEdgeLabels={allowedEdgeLabels}
+      />
+      <details className="home-details register-details" open={registerOpen || initialTab !== 'lanes' || undefined}>
+        <summary>
+          <span className="home-details-title">Show details</span>
+          {summary && (
+            <span className="home-details-summary">
+              {summary.gaps} missing links · {summary.unsupported} unsupported · {summary.no_evidence} no evidence · {driftFindings.length} drift
+            </span>
+          )}
+        </summary>
+        <div className="home-details-body">
       <header className="ingest-hero">
         <h2>Gap &amp; Drift register</h2>
         {summary ? (
@@ -606,6 +635,8 @@ export function GapsDriftSurface({
           )}
         </div>
       )}
+        </div>
+      </details>
     </section>
   );
 }
