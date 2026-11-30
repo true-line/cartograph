@@ -61,7 +61,7 @@ export const ItemsAndListedRecordsInSeveralStates: Story = {
     await expect(item.getByText(/sym:capture/).closest('td')).toHaveTextContent('sym:capture —CALLS→ sym:send');
     await expect(item.getByText('gap:sync')).toBeVisible();
     await expect(item.getByText('Agentic')).toBeVisible();
-    await expect(item.getByText('Inferred (weak)')).toHaveClass('tier-badge', 'tier-inferredweak');
+    await expect(item.getByText('Guess')).toHaveClass('tier-badge', 'tier-inferredweak');
     await expect(item.getByText('accepted')).toBeVisible();
     await expect(item.getByText('captured 2, unverified 0')).toBeVisible();
     await expect(item.getByText(/graph unchanged; associations unchanged/)).toBeVisible();
@@ -81,7 +81,7 @@ export const ItemsAndListedRecordsInSeveralStates: Story = {
       `${UNVERIFIED_RECORD.reason_sentence} (legacy_record)`,
     );
     await expect(unverified.getByText('captured 0, unverified 2')).toBeVisible();
-    await expect(unverified.getByText('Inferred (weak)')).toBeVisible();
+    await expect(unverified.getByText('Guess')).toBeVisible();
     const stale = within(canvas.getByRole('table', { name: 'State stale (1)' }));
     await expect(stale.getByRole('row', { name: /proposal:moved/ })).toHaveTextContent(
       'The graph has changed since the proposal was made. (graph_changed)',
@@ -191,7 +191,7 @@ export const FindingsAcceptedAsCurated: Story = {
     await expect(shown.getByText(ELIGIBLE_FINDING.title)).toBeVisible();
     await expect(shown.getByText(ELIGIBLE_FINDING.statement)).toBeVisible();
     await expect(shown.getByText('Agentic')).toBeVisible();
-    await expect(shown.getByText('Inferred (weak)')).toHaveClass('tier-badge', 'tier-inferredweak');
+    await expect(shown.getByText('Guess')).toHaveClass('tier-badge', 'tier-inferredweak');
     await expect(shown.getByText(/human-reviewed: accepted as curated/)).toHaveTextContent('T3 / InferredWeak');
     await expect(shown.getByText(/human-reviewed: accepted as curated/)).toHaveTextContent(
       'source support: captured 1, unverified 1',

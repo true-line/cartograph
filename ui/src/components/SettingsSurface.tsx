@@ -1,6 +1,7 @@
 import { lazy, Suspense, useState } from 'react';
 import { REPOSITORY_URL } from '../helpNotes';
 import { IS_MAC } from '../shortcuts';
+import { useShowTierCodes, writeShowTierCodes } from '../tierLabels';
 import { CoverageMatrix } from './CoverageMatrix';
 import type {
   AdapterInventory,
@@ -265,6 +266,7 @@ export function SettingsSurface({
   quickDispatchHintShown = true,
   onQuickDispatchHintChange,
 }: SettingsSurfaceProps) {
+  const showTierCodes = useShowTierCodes();
   return (
     <section className="settings-surface" aria-label="Settings">
       <header className="ingest-hero">
@@ -300,6 +302,16 @@ export function SettingsSurface({
         ? 'Cmd+Space works while Cartograph is focused and receives it; macOS may intercept it. Use this button if the shortcut is unavailable, or enable Cmd+J as a fallback.'
         : 'Ctrl+J works while Cartograph is focused. Use this button if the shortcut is unavailable.'}</p>
       <button type="button" className="secondary-button" onClick={onOpenQuickDispatch}>Open quick investigation</button>
+
+      <h3 className="settings-section-title">Labels</h3>
+      <label className="tier-card">
+        <input type="checkbox" checked={showTierCodes} onChange={(event) => writeShowTierCodes(event.target.checked)} />
+        <span>Show tier codes</span>
+      </label>
+      <p className="muted">
+        Facts are labelled in plain words: Confirmed in code, Seen running, Likely, Guess and Missing link. With this
+        on, the tier code (T0 to T3, or GAP) shows as a small grey suffix beside the label.
+      </p>
 
       <h3 className="settings-section-title">Recovery tiers</h3>
       <ul className="tier-cards">

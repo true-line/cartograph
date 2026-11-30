@@ -1,4 +1,3 @@
-import { TIER_LABELS } from './TierBadge';
 import type { Tier } from '../store';
 
 export interface LegendPopoverProps {
@@ -6,14 +5,15 @@ export interface LegendPopoverProps {
   onClose: () => void;
 }
 
-const TIER_ROWS: Array<{ tier: Tier; code: string; method: string }> = [
-  { tier: 'Confirmed', code: 'T0/T1', method: 'Static parse / observed evidence' },
-  { tier: 'InferredStrong', code: 'T2', method: 'Local semantic matching, eval-gated' },
-  { tier: 'InferredWeak', code: 'T3', method: 'Bounded agent proposal, human-accepted' },
-  { tier: 'Gap', code: 'GAP', method: 'Deterministic recovery stopped — explicit' },
+const TIER_ROWS: Array<{ tier: Tier; code: string; label: string; method: string }> = [
+  { tier: 'Confirmed', code: 'T0', label: 'Confirmed in code', method: 'Read directly from the source' },
+  { tier: 'Confirmed', code: 'T1', label: 'Seen running', method: 'Observed in recorded runs' },
+  { tier: 'InferredStrong', code: 'T2', label: 'Likely', method: 'Matched on this device and checked against a quality bar' },
+  { tier: 'InferredWeak', code: 'T3', label: 'Guess (needs review)', method: 'Suggested by an agent; a person decides' },
+  { tier: 'Gap', code: 'GAP', label: 'Missing link', method: 'The trace stopped here and says so' },
 ];
 
-/** The canonical non-color-alone key: tier codes, node shapes, and edge line
+/** The canonical non-color-alone key: plain tier names with their codes (AC-2000), node shapes, and edge line
  *  treatments (handoff §Overlays / Legend popover). */
 export function LegendPopover({ open, onClose }: LegendPopoverProps) {
   if (!open) return null;
@@ -35,15 +35,15 @@ export function LegendPopover({ open, onClose }: LegendPopoverProps) {
           </button>
         </header>
 
-        <h3>Confidence tiers</h3>
+        <h3>How sure each fact is</h3>
         <table className="legend-table">
           <tbody>
-            {TIER_ROWS.map(({ tier, code, method }) => (
+            {TIER_ROWS.map(({ tier, code, label, method }) => (
               <tr key={code}>
+                <td className={`legend-label tier-${tier.toLowerCase()}`}>{label}</td>
                 <td>
-                  <code className={`legend-code tier-${tier.toLowerCase()}`}>{code}</code>
+                  <code className="legend-code">{code}</code>
                 </td>
-                <td>{TIER_LABELS[tier]}</td>
                 <td className="legend-method">{method}</td>
               </tr>
             ))}

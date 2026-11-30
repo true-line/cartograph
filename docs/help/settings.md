@@ -12,6 +12,9 @@ Recovery tiers, providers, consent, and adapters.
 - After each ingest a background **knowledge phase** derives those nodes. If
   it skips or leaves out work, a notice at the top of the window names each
   reason. It stays until you dismiss it or the next ingest changes it.
+- **Show tier codes** (on by default) shows the tier code, T0 to T3 or GAP,
+  as a small grey suffix beside each plain confidence label. With it off the
+  code is still in the label's tooltip.
 - **Adapters** lists every installed extractor (and what it covers) from the
   same registry Preflight consults, plus known adapter types you can request.
 

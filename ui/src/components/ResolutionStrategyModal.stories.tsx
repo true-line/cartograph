@@ -205,7 +205,7 @@ export const ProposalNeverAutoJoins: Story = {
   play: async ({ canvasElement, args }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getByTestId('proposal-card')).toBeInTheDocument();
-    await expect(canvas.getByText('Inferred (weak)')).toBeInTheDocument();
+    await expect(canvas.getByText('Guess')).toBeInTheDocument();
     await expect(
       canvas.getByText(/An accepted proposal gets one state each time it is read/),
     ).toBeInTheDocument();
@@ -262,7 +262,7 @@ export const AcceptedReviewAwaitsReconciliation: Story = {
     );
     await expect(canvas.getByTestId('decision-recorded')).not.toHaveTextContent(/reconciliation/i);
     await expect(canvas.getByText(/Acceptance does not certify evidence freshness/)).toBeInTheDocument();
-    await expect(canvas.getByText('Inferred (weak)')).toBeInTheDocument();
+    await expect(canvas.getByText('Guess')).toBeInTheDocument();
     await expect(canvas.queryByRole('button', { name: /Accept as/ })).not.toBeInTheDocument();
   },
 };
@@ -354,7 +354,7 @@ export const AcceptedCapturedProposalKeepsReviewAndAssessmentSeparate: Story = {
       'Its state is listed under Curated items in the Spec Workbench.',
     );
     await expect(canvas.getByTestId('decision-recorded')).toHaveTextContent('Saved evidence origins remain unchanged');
-    await expect(canvas.getByText('Inferred (weak)')).toBeInTheDocument();
+    await expect(canvas.getByText('Guess')).toBeInTheDocument();
     await userEvent.click(canvas.getByRole('button', { name: 'Check again' }));
     await expect(args.onAssessBasis).toHaveBeenCalledOnce();
     await expect(args.onDecide).not.toHaveBeenCalled();

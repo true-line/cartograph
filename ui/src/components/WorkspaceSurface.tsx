@@ -252,21 +252,21 @@ export function WorkspaceSurface({
               </span>
             </li>
             <li className="prov-card inferred-strong">
-              <span className="prov-name">Inferred Strong</span>
+              <span className="prov-name">Likely</span>
               <strong data-testid="count-inferred-strong">{distribution.inferredStrong}</strong>
               <span className="muted">
                 {percent(distribution.inferredStrong, distribution.total)} of facts
               </span>
             </li>
             <li className="prov-card inferred-weak">
-              <span className="prov-name">Inferred Weak</span>
+              <span className="prov-name">Guess</span>
               <strong data-testid="count-inferred-weak">{distribution.inferredWeak}</strong>
               <span className="muted">
                 {percent(distribution.inferredWeak, distribution.total)} of facts
               </span>
             </li>
             <li className="prov-card gap">
-              <span className="prov-name">Gap</span>
+              <span className="prov-name">Missing link</span>
               <strong data-testid="count-gap">{findings.gaps}</strong>
               <span className="muted">{findings.gaps} in register</span>
             </li>

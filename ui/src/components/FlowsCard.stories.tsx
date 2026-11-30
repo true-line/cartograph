@@ -295,7 +295,7 @@ export const ExplicitGap: Story = {
     await expect(gap).toHaveClass('unresolved');
     await expect(gap).toHaveTextContent('runtime-computed channel identity');
     await expect(gap).toHaveTextContent('T0 → T1 → T2 → T3');
-    await expect(within(gap).getByText('GAP', { selector: '.tier-badge' })).toBeInTheDocument();
+    await expect(within(gap).getByText('Missing link', { selector: '.tier-badge' })).toBeInTheDocument();
     await expect(hopKind(PARTIAL.hops[2])).toBe('GAP');
   },
 };

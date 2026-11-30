@@ -8,6 +8,11 @@ every fact**.
   Higher tiers can never overwrite T0/T1 facts (R-INT-1).
 - **Confidence** is carried on every fact: Confirmed, InferredStrong,
   InferredWeak, or Gap — always visible, never color-only (R-INT-2).
+  On screen each one has a plain name with its tier code beside it:
+  **Confirmed in code** (T0), **Seen running** (T1), **Likely**
+  (InferredStrong), **Guess** (InferredWeak, needs your review) and
+  **Missing link** (Gap). Turn the code suffix off or on with **Show tier
+  codes** in Settings; the code always stays in the badge's tooltip.
 - **System gap** — evidence exists but could not be resolved statically. A gap
   is never guessed at: it truncates the trace explicitly and can be escalated
   tier by tier. Escalations only *propose*; you accept or reject (R-INT-3/4).

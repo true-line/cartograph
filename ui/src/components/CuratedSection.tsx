@@ -40,7 +40,7 @@ function RecordRows({ records, last }: {
             {/* R-INT-2: the tier and confidence the record was produced
                 with, in words and with the shared badge. */}
             <span className="curated-tier">{record.tier}</span>{' '}
-            <TierBadge tier={record.confidence} />
+            <TierBadge tier={record.confidence} producer={record.tier} />
           </td>
           <td>{record.review_status}</td>
           <td>captured {record.source_support.captured}, unverified {record.source_support.unverified}</td>
@@ -168,7 +168,7 @@ function CuratedFindings({ read }: { read: ComputedCuratedRead }) {
               <p>
                 <strong>{finding.title}</strong>{' '}
                 <span className="curated-tier">{finding.tier}</span>{' '}
-                <TierBadge tier={finding.confidence} />
+                <TierBadge tier={finding.confidence} producer={finding.tier} />
               </p>
               <p>{finding.statement}</p>
               <p className="muted">

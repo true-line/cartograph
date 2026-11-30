@@ -231,7 +231,7 @@ function GapClassRow({
                       <span className="register-text">
                         {proposal.source_id} —{proposal.edge_label}→ {proposal.target_id}
                       </span>
-                      <TierBadge tier={proposal.provenance.confidence_tier} />
+                      <TierBadge tier={proposal.provenance.confidence_tier} producer={proposal.provenance.tier} />
                       <button type="button" disabled={reviewing !== null} onClick={() => void decide(proposal, 'accepted')}>
                         Accept
                       </button>

@@ -1927,6 +1927,15 @@ An authenticated next-prompt finish rejected for an unavailable citation retains
 - **Performance:** One walk and one read per file for documents, found decisions and declared API references; at most 2,000 files of at most 1 MiB per repository and 512 sections per file; reference resolution is by indexed lookup.
 - **Trace:** W16 (#1750) · `ingest`, `spec`, `core-graph`, `app` · ADR-0065, ADR-0036, ADR-0058 · T-0676..0681, T-0864, T-1600..1601
 
+### US-0050 — Work through recovery in plain language
+- **Actor:** Engineer or product owner working beside the agents
+- **As a** person reviewing what was recovered **I want** the app to say how sure each fact is in plain words, and to show me one clear next step at a time **so that** I can do my part without first learning the system's own terms.
+- **Priority:** Must · **Status:** In-Progress
+- **AC-2000** Given any fact, hop, proposal or draft shown with its confidence, when its badge is rendered, then the badge says the confidence in plain words: "Confirmed in code" for a Confirmed fact produced by the deterministic tier, "Seen running" for one produced by the dynamic tier, "Confirmed" when the producing tier is not known, "Likely" for InferredStrong, "Guess" for InferredWeak and "Missing link" for a Gap. The tier code (`T0`–`T3`, `GAP`, or `T0/T1` when the producer is not known) follows as a small grey suffix and is the recorded producing tier when there is one. The words follow the recorded confidence only, so an inferred fact is never named as confirmed whatever produced it (R-INT-2), and the tier colours are unchanged. Settings has a "Show tier codes" choice, on by default and remembered on the device; with it off the suffix is not shown and the code stays in the badge's tooltip and accessible name. The legend lists each plain name with its code, and the tier counts on Workspace and Provenance use the same names (#2630).
+- **Security:** Display only. No tier, confidence or fact is changed, and nothing is sent anywhere.
+- **Performance:** No added reads; a label is a constant-time lookup.
+- **Trace:** post-M10 (#2630) · `ui` · T-2000
+
 ### Decision #1692 — authenticated analyst diagnostics (US-0032 / AC-0287)
 
 Analyst @22 uses text-free replay locations and a separate

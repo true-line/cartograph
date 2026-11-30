@@ -45,7 +45,7 @@ export const Populated: Story = {
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement);
     // Confidence tier is visible on every row (R-INT-2).
-    await expect(canvas.getAllByText('Confirmed')).toHaveLength(2);
+    await expect(canvas.getAllByText('Confirmed in code')).toHaveLength(2);
     await userEvent.click(canvas.getByText('GET'));
     await expect(args.onSelect).toHaveBeenCalledWith(
       expect.objectContaining({ id: 'ep:GET:/users' }),
@@ -67,7 +67,7 @@ export const LongPath: Story = {
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const badge = canvas.getByText('Confirmed');
+    const badge = canvas.getByText('Confirmed in code');
     const row = badge.closest('.endpoint-row')!;
     const badgeBox = badge.getBoundingClientRect();
     const rowBox = row.getBoundingClientRect();

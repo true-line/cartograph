@@ -679,6 +679,16 @@ button:disabled {
   flex-shrink: 0;
 }
 
+/* The tier code beside the plain label (AC-2000): small and grey, so the words
+   lead and the exact tier stays readable. */
+.tier-badge-code {
+  margin-left: 0.35rem;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.6rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
 .tier-confirmed {
   color: var(--tier-confirmed);
 }
@@ -2623,7 +2633,13 @@ button.status-live-link:hover {
   vertical-align: top;
 }
 
+.legend-label {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
 .legend-code {
+  color: var(--text-muted);
   font-family: var(--font-mono);
   font-size: 0.68rem;
   font-weight: 700;
