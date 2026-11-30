@@ -45,6 +45,7 @@ export function ExploreTabs({ active, onNavigate, missingLinks = 0, onFixLinks }
           <li><span className="legend-line dotted" aria-hidden="true" /> dotted = likely</li>
           <li><span className="legend-line dashed" aria-hidden="true" /> dashed = guess</li>
           <li><span className="legend-line gap" aria-hidden="true" /> red = missing link</li>
+          <li><span className="legend-line bundle" aria-hidden="true" /> thick = several links</li>
         </ul>
       )}
     </header>

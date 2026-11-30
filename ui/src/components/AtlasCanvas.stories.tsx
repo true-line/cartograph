@@ -574,6 +574,11 @@ export const EdgeLineStyleFollowsConfidence: Story = {
     await expect(lineStyle('InferredWeak')?.['line-style']).toBe('dashed');
     await expect(lineStyle('Gap')?.['line-style']).toBe('dashed');
     await expect(lineStyle('Gap')?.['line-color']).toBe('#eb5757');
+    // A bundle of several links is the thick line, never a dotted or
+    // dashed one, so it cannot be read as one confidence.
+    const bundle = CY_STYLE.find((rule) => rule.selector === '.atlas-agg')?.style as Record<string, unknown>;
+    await expect(bundle['line-style']).toBe('solid');
+    await expect(bundle.width).toBe(5);
   },
 };
 
