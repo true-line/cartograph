@@ -28,7 +28,7 @@ import { ProviderKeys } from './components/ProviderKeys';
 import { LocalLane } from './components/LocalLane';
 import { KnowledgePhaseNotice } from './components/KnowledgePhaseNotice';
 import { WorkspaceSurface } from './components/WorkspaceSurface';
-import { GapsDriftSurface } from './components/GapsDriftSurface';
+import { GapsDriftSurface, type GapsTab } from './components/GapsDriftSurface';
 import { ProvenanceSurface } from './components/ProvenanceSurface';
 import { ResolutionStrategyModal } from './components/ResolutionStrategyModal';
 import { EndpointsCard } from './components/EndpointsCard';
@@ -236,6 +236,9 @@ export default function App() {
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [helpTopic, setHelpTopic] = useState('concepts');
   const [legendOpen, setLegendOpen] = useState(false);
+  // Home's "Review" opens Fix links on its proposal history; any other way
+  // in opens the register (AC-2002).
+  const [gapsTab, setGapsTab] = useState<GapsTab>('lanes');
   const [atlasLayer, setAtlasLayer] = useState('All layers');
   const [dropActive, setDropActive] = useState(false);
   const [quickDispatchFallbackEnabled, setQuickDispatchFallbackEnabled] = useState(readQuickDispatchFallback);
@@ -580,6 +583,7 @@ export default function App() {
   const navigate = useCallback(
     (next: SurfaceView) => {
       setView(next);
+      setGapsTab('lanes');
       // AtlasCanvas remounts with its filter reset to All layers, so the
       // scope chip must forget the layer too or it lies on return (#143).
       if (next !== 'atlas') setAtlasLayer('All layers');
@@ -829,6 +833,10 @@ export default function App() {
               bundle={specBundle}
               onReingest={() => navigate('connect')}
               onTriageGaps={() => navigate('gaps')}
+              onReview={() => {
+                navigate('gaps');
+                setGapsTab('proposals');
+              }}
               onProvenance={() => navigate('prov')}
               onOpenArtifact={() => navigate('spec')}
               onInvestigate={() => navigate('investigations')}
@@ -1038,6 +1046,7 @@ export default function App() {
             registerFindings={registerFindings}
             allowedEdgeLabels={escalationEdgeLabels}
             attested={attestedProps(registerAttested)}
+            initialTab={gapsTab}
             proposalHistory={{
               proposals: stagedProposals,
               recordStates: curatedStates,

@@ -2002,6 +2002,26 @@ export const CuratedSectionFollowsReviewsAndExportMode: Story = {
   },
 };
 
+// AC-2002: Home's "Review" opens Fix links on the proposal history, where the
+// waiting suggestions are; the rail opens the register as before.
+export const HomeReviewOpensProposalHistory: Story = {
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await waitFor(() => expect(useAppStore.getState().backend).toBe('up'));
+    await waitFor(() => expect(useAppStore.getState().stagedLoading).toBe(false));
+    installFakeCore({ staged: [stagedFixture('proposal:pending'), stagedFixture('proposal:accepted', 'accepted')] });
+    useAppStore.setState({ escalation: null, stagedProposals: [], stagedNextCursor: null });
+    await useAppStore.getState().loadStagedProposals();
+    await useAppStore.getState().reloadSpec();
+    await userEvent.click(await canvas.findByRole('button', { name: 'Review: Review 1 agent suggestion' }));
+    await expect(canvas.getByRole('tab', { name: 'Proposal history' })).toHaveAttribute('aria-selected', 'true');
+    await expect(canvas.getByText('Pending review')).toBeInTheDocument();
+    await userEvent.click(canvas.getByRole('button', { name: 'Home' }));
+    await userEvent.click(canvas.getByRole('button', { name: 'Fix links' }));
+    await expect(canvas.getByRole('tab', { name: 'Proposal history' })).toHaveAttribute('aria-selected', 'false');
+  },
+};
+
 export const SavedProposalReviewResumesAfterUiReset: Story = {
   // AC-0129: pending/reviewed history comes from durable host records, with explicit paging.
   play: async ({ canvasElement }) => {
