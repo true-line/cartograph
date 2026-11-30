@@ -388,8 +388,8 @@ export function ArchitectureCanvas({ view, artifact }: ArchitectureCanvasProps) 
 
       <ul className="architecture-legend" aria-label="Confidence legend" data-testid="architecture-legend">
         <li><span className="legend-line solid" /> Confirmed</li>
-        <li><span className="legend-line dotted" /> Inferred (strong): dotted, labelled</li>
-        <li><span className="legend-line dashed" /> Inferred (weak): dashed, faded, labelled</li>
+        <li><span className="legend-line dotted" /> Likely: dotted, labelled</li>
+        <li><span className="legend-line dashed" /> Guess: dashed, faded, labelled</li>
         <li><span className="legend-line gap" /> Gap: red dashed, not recovered</li>
       </ul>
 

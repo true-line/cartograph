@@ -63,9 +63,9 @@ const PRODUCER_UNKNOWN = 'The producing tier is not recorded for this fact.';
 const CONFIDENCE: Record<Tier, string> = {
   Confirmed: 'Confirmed: proven outright; no inference involved.',
   InferredStrong:
-    'Inferred (strong): the evidence supports it above the calibrated precision floor but does not prove it, so it is not shown as Confirmed. It annotates the graph and never overwrites or masquerades as T0/T1 (R-INT-1).',
+    'Likely: the evidence supports it above the calibrated precision floor but does not prove it, so it is not shown as Confirmed. It annotates the graph and never overwrites or masquerades as T0/T1 (R-INT-1).',
   InferredWeak:
-    'Inferred (weak): the evidence supports it but does not prove it. Weakest confidence; excluded from verified-only exports (R-INT-5).',
+    'Guess: the evidence supports it but does not prove it. Weakest confidence; excluded from verified-only exports (R-INT-5).',
   Gap: 'Gap: recovery attempted this and stopped; the evidence exists but is not statically resolvable. Recorded explicitly with a Resolution Strategy and never guessed (R-INT-4).',
 };
 
