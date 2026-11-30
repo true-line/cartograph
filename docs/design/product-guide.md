@@ -58,6 +58,11 @@ they are visible.
 - **Confidence** is on every fact: Confirmed, Inferred Strong, Inferred
   Weak, Gap. It is never shown by colour alone: always a label or code, and
   a shape where it is a graph node (gap = octagon with dashed border).
+  The UI names it in plain words with the tier code as a small grey suffix:
+  **Confirmed in code** (T0), **Seen running** (T1), **Likely** (Inferred
+  Strong), **Guess** (Inferred Weak), **Missing link** (Gap). Settings has
+  "Show tier codes" (on by default); with it off the code stays in the
+  badge's tooltip. Exports and the stored facts keep the original names.
 - **Gap vs unsupported pattern.** A gap is a fact the evidence points to but
   that could not be resolved; it can be escalated tier by tier. An
   unsupported pattern is a construct no installed adapter reads: a tool

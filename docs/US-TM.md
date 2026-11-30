@@ -64,6 +64,7 @@ ACs and ADR index rows there as fragment files, not by editing a shared row.
 | US-0047 | AC-0663..0670, AC-0682..0684, AC-0861, AC-0862, AC-0925, AC-0980, AC-0981, AC-1010, AC-1011 | spec, agents, context-hub, app, ui | W13 (#1748) | — | ADR-0064, ADR-0061, ADR-0058, ADR-0066 | T-0663..0670, T-0682..0684, T-0861, T-0862, T-0925, T-0980, T-0981, T-1010, T-1011 |
 | US-0048 | AC-0671..0675 | context-hub, spec, agents, app, ui | W15 (#1749) | — | ADR-0045, ADR-0064, ADR-0061 | T-0671..0675 |
 | US-0049 | AC-0676..0681, AC-0864, AC-1600..1601 | ingest, spec, core-graph, app | W16 (#1750) | — | ADR-0065, ADR-0036, ADR-0058 | T-0676..0681, T-0864, T-1600..1601 |
+| US-0050 | AC-2000 | ui | post-M10 (#2630) | — | — | T-2000 |
 | ADR-0051 | Layered knowledge model: SQLite deterministic base of record, derived knowledge layer (embeddings ingest, hybrid FTS5 + vector retrieval, knowledge-node producers), artifact evidence basis for targets without source |
 | ADR-0052 | Desktop investigation snapshot ceiling (4 GiB / 10M rows) split from the MCP default and reservation; amended 2026-11-10 to cover the post-ingest knowledge phase and the desktop context query |
 
