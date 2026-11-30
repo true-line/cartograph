@@ -5525,3 +5525,182 @@ details.investigation-section { display: block; }
 .quick-dispatch-hint-dismiss .material-symbols-outlined {
   font-size: 1rem;
 }
+
+/* Fix links (AC-2003): one missing link at a time. */
+.fix-links {
+  display: grid;
+  gap: 0.8rem;
+  justify-items: start;
+}
+
+.fix-links-progress {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.fix-links-count {
+  padding: 0.1rem 0.55rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  color: var(--text-body);
+}
+
+.fix-links-title {
+  margin: 0;
+  max-width: 28ch;
+  font-size: 1.6rem;
+  line-height: 1.25;
+  color: var(--text);
+}
+
+.fix-links-card {
+  justify-self: stretch;
+  display: grid;
+  gap: 0.7rem;
+  justify-items: start;
+  padding: 1.4rem 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+}
+
+.fix-links-question {
+  margin: 0;
+  font-size: 1.15rem;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.fix-links-reason,
+.fix-links-note {
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+.fix-links-suggestion {
+  justify-self: stretch;
+  display: grid;
+  gap: 0.6rem;
+  padding: 1.1rem 1.2rem;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+}
+
+.fix-links-suggestion > header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text);
+}
+
+.fix-links-suggestion > header .tier-badge {
+  margin-left: auto;
+}
+
+.fix-links-suggestion p {
+  margin: 0;
+}
+
+.fix-links-relation {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+
+.fix-links-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--border-dim);
+}
+
+.fix-links-skip,
+.fix-links-more {
+  border: none;
+  background: transparent;
+  color: var(--text-body);
+}
+
+.fix-links-more {
+  margin-left: auto;
+  color: var(--accent);
+}
+
+.fix-links-evidence {
+  justify-self: stretch;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--border-dim);
+  border-radius: var(--radius-control);
+  font-size: 0.85rem;
+}
+
+.fix-links-evidence > summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.8rem;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--text-body);
+}
+
+.fix-links-evidence ul {
+  margin: 0.6rem 0;
+  padding-left: 1.1rem;
+}
+
+.fix-links-next-title {
+  margin: 0.6rem 0 0;
+  font-size: 1rem;
+  color: var(--text);
+}
+
+.fix-links-next {
+  justify-self: stretch;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+}
+
+.fix-links-next > li {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.8rem 1.2rem;
+}
+
+.fix-links-next > li + li {
+  border-top: 1px solid var(--border-dim);
+}
+
+.fix-links-next-number {
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.fix-links-next-text {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.register-details {
+  margin-top: 0.6rem;
+}

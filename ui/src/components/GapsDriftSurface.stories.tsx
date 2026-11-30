@@ -160,7 +160,7 @@ export const ThreeLanesNeverConflate: Story = {
     await expect(canvas.getByText('G-01')).toBeInTheDocument();
     await expect(canvas.getByText('T1 next')).toBeInTheDocument();
     await userEvent.click(
-      canvas.getByText(/executeScript — injected function body not linkable/),
+      canvas.getByText(/executeScript — injected function body not linkable/, { selector: '.register-text' }),
     );
     await expect(args.onOpenGap).toHaveBeenCalledWith(GAPS[0]);
 
@@ -197,7 +197,7 @@ export const EscalationTierGrouping: Story = {
     ).toBeInTheDocument();
 
     // Rows stay actionable in this projection too.
-    await userEvent.click(canvas.getByText(/endpoint host computed from config/));
+    await userEvent.click(canvas.getByText(/endpoint host computed from config/, { selector: '.register-text' }));
     await expect(args.onOpenGap).toHaveBeenCalledWith(GAPS[1]);
   },
 };
