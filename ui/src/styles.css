@@ -5407,6 +5407,10 @@ details.investigation-section { display: block; }
   border-top: 2px dashed #c0392b;
 }
 
+.legend-line.bundle {
+  border-top: 5px solid #414753;
+}
+
 /* Agent pool (#252, AC-1701) */
 .agent-pool {
   background: var(--surface);

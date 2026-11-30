@@ -305,7 +305,6 @@ function elementsFor(scene: AtlasScene, overlay: boolean): cytoscape.ElementDefi
   return [...bandParents, ...nodeElements, ...edgeElements];
 }
 
-/** Exported so its cluster-tile rules are pinned by a story test (#244). */
 /** An edge's line style follows its confidence whether or not the colour
  *  overlay is on, so a solid line is always a confirmed one (R-INT-2,
  *  AC-2005). */
@@ -313,6 +312,7 @@ export function edgeLineClass(tier: Tier): string {
   return `line-${tier.toLowerCase()}`;
 }
 
+/** Exported so its cluster-tile rules are pinned by a story test (#244). */
 export const CY_STYLE: cytoscape.StylesheetStyle[] = [
   {
     selector: 'node',
@@ -462,11 +462,15 @@ export const CY_STYLE: cytoscape.StylesheetStyle[] = [
     },
   },
   {
-    // Aggregated relations between collapsed endpoints.
+    // Aggregated relations between collapsed endpoints. A bundle has no
+    // one confidence, so it takes none of the confidence line styles: it
+    // is the thick line, which the Map key names (AC-2005).
     selector: '.atlas-agg',
     style: {
-      'line-style': 'dotted',
-      width: 2,
+      'line-style': 'solid',
+      width: 5,
+      'line-color': '#414753',
+      'target-arrow-color': '#414753',
     },
   },
   {
