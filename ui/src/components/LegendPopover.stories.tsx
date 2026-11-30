@@ -16,8 +16,16 @@ export const Open: Story = {
     const canvas = within(canvasElement);
     const dialog = canvas.getByRole('dialog', { name: 'Tier, shape, and edge legend' });
     // The non-color-alone key: every tier appears as code + label + method.
-    for (const code of ['T0/T1', 'T2', 'T3', 'GAP']) {
-      await expect(within(dialog).getByText(code)).toBeInTheDocument();
+    // AC-2000: the plain name leads and its code sits beside it.
+    for (const [label, code] of [
+      ['Confirmed in code', 'T0'],
+      ['Seen running', 'T1'],
+      ['Likely', 'T2'],
+      ['Guess (needs review)', 'T3'],
+      ['Missing link', 'GAP'],
+    ]) {
+      const row = within(dialog).getByText(label).closest('tr') as HTMLElement;
+      await expect(within(row).getByText(code)).toBeInTheDocument();
     }
     await expect(within(dialog).getByText(/Octagon/)).toBeInTheDocument();
     await userEvent.click(within(dialog).getByRole('button', { name: 'Close legend' }));

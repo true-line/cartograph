@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { HelpTip } from './HelpTip';
+import { TierBadge } from './TierBadge';
 import {
   STRUCTURED_VIEW_UNAVAILABLE_NOTICE,
   SpecDiagramCanvas,
@@ -50,13 +51,6 @@ const STATUS_CLASS: Record<Flow['status'], string> = {
   Partial: 'tier-gap',
 };
 
-const CONFIDENCE_CLASS: Record<Tier, string> = {
-  Confirmed: 'tier-confirmed',
-  InferredStrong: 'tier-inferredstrong',
-  InferredWeak: 'tier-inferredweak',
-  Gap: 'tier-gap',
-};
-
 /** Backend facts with absent/future confidence values fail closed as Gap. */
 function hopConfidence(hop: FlowHop): Tier {
   return hop.confidence === 'Confirmed' ||
@@ -79,21 +73,6 @@ export function projectFlow(flow: Flow, mode: FlowExportMode): Flow {
     ...flow,
     hops: flow.hops.filter((hop) => hopConfidence(hop) !== 'InferredWeak'),
   };
-}
-
-function tierLabel(tier: string): string {
-  switch (tier) {
-    case 'Deterministic':
-      return 'T0';
-    case 'Dynamic':
-      return 'T1';
-    case 'Semantic':
-      return 'T2';
-    case 'Agentic':
-      return 'T3';
-    default:
-      return tier || 'Unknown tier';
-  }
 }
 
 function gapReason(hop: FlowHop): string {
@@ -240,9 +219,7 @@ function HopCard({ hop, index, excluded, onSelectHop, onOpenResolution }: HopCar
     <>
       <div className="flow-hop-head">
         <span className="flow-hop-kind">{hopKind(hop)}</span>
-        <span className={`tier-badge ${CONFIDENCE_CLASS[confidence]}`}>
-          {gap ? 'GAP' : tierLabel(hop.tier)}
-        </span>
+        <TierBadge tier={gap ? 'Gap' : confidence} producer={hop.tier} />
       </div>
       <strong className="flow-hop-title">{title}</strong>
       <span className="flow-hop-route">
