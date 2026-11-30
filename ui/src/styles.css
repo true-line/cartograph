@@ -2288,8 +2288,8 @@ button.flow-hop-card:hover {
   position: sticky;
   top: 0;
   height: 100vh;
-  width: 54px;
-  flex: 0 0 54px;
+  width: 80px;
+  flex: 0 0 80px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -2300,24 +2300,36 @@ button.flow-hop-card:hover {
 }
 
 .nav-logo {
-  width: 30px;
-  height: 30px;
-  margin-bottom: 8px;
+  width: 34px;
+  height: 34px;
+  margin-bottom: 10px;
   border-radius: 8px;
   background: linear-gradient(135deg, var(--accent), var(--accent-local));
 }
 
+/* A rail destination: icon above its name (AC-2001). */
 .nav-btn {
   position: relative;
-  width: 44px;
-  height: 44px;
-  display: grid;
-  place-items: center;
+  width: 68px;
+  min-height: 54px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 6px 2px;
   border: none;
   border-radius: 9px;
   background: transparent;
   color: var(--text-muted);
   cursor: pointer;
+}
+
+.nav-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1.1;
+  white-space: nowrap;
 }
 
 .nav-btn:hover {
@@ -2330,23 +2342,25 @@ button.flow-hop-card:hover {
   color: var(--accent);
 }
 
-/* 3px × 20px accent tick on the active surface. */
+/* 3px accent tick on the active destination. */
 .nav-btn.active::before {
   content: '';
   position: absolute;
-  left: -5px;
-  top: 12px;
+  left: -6px;
+  top: 14px;
+  bottom: 14px;
   width: 3px;
-  height: 20px;
   border-radius: 2px;
   background: var(--accent);
 }
 
-.nav-saved-result-badge { position: absolute; top: 0; right: 0; min-width: 16px; padding: 1px 3px; border-radius: var(--radius-badge); background: var(--tier-gap); color: var(--bg); font-size: 10px; font-weight: 700; line-height: 14px; }
+.nav-saved-result-badge { position: absolute; top: 2px; right: 8px; min-width: 16px; padding: 1px 3px; border-radius: var(--radius-badge); background: var(--tier-gap); color: var(--bg); font-size: 10px; font-weight: 700; line-height: 14px; }
 .nav-unread-description { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
+/* The command palette launcher: the one icon-only control, above Settings. */
 .nav-palette {
   margin-top: auto;
+  min-height: 36px;
 }
 
 .shell-main {
