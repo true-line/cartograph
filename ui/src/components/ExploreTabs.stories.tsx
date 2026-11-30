@@ -26,7 +26,7 @@ export const MapTab: Story = {
     // The key names each line by how sure it is, in the plain words.
     const key = within(canvas.getByRole('list', { name: 'What the lines mean' }));
     await expect(key.getAllByRole('listitem').map((item) => item.textContent?.trim())).toEqual([
-      'solid = confirmed', 'dotted = likely', 'dashed = guess', 'red = missing link', 'thick = several links',
+      'solid = confirmed', 'dotted = likely', 'dashed = guess', 'red = missing link', 'thick = links to a closed group',
     ]);
     const opens: Array<[string, string]> = [['Flows', 'flows'], ['Sources', 'prov'], ['Activity', 'jobs'], ['Map', 'atlas']];
     for (const [label, view] of opens) {
