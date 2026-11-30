@@ -23,6 +23,9 @@ import { TierBadge, methodLabel } from './TierBadge';
 import { plainTierText, useShowTierCodes } from '../tierLabels';
 import { CuratedSection } from './CuratedSection';
 import { SectionDocumentView } from './SectionDocumentView';
+import { DraftsReview } from './DraftsReview';
+import { draftsReviewQueue } from '../draftsReview';
+import { curatedDraftStates } from '../sectionDocument';
 import type { SectionDocumentViewProps } from './SectionDocumentView';
 import { AreaExpertPanel } from './AreaExpertPanel';
 import { ArchitectureCanvas } from './ArchitectureCanvas';
@@ -46,6 +49,9 @@ export interface SpecWorkbenchProps {
    *  content, with the engineer's review. */
   attested?: AttestedRecordsProps;
   pageSize?: number;
+  /** Open the details under the review lead whatever it holds. Left out,
+   *  they are open only while no section has a draft (AC-2004). */
+  detailsOpen?: boolean;
   mode: SpecExportMode;
   decisions: AssertionDecisionRecord[];
   busy: boolean;
@@ -128,6 +134,7 @@ export function SpecWorkbench({
   expert,
   attested,
   pageSize,
+  detailsOpen,
   mode,
   decisions,
   busy,
@@ -183,15 +190,8 @@ export function SpecWorkbench({
     [selectedMarkdownContent],
   );
 
-  return (
-    <section className="card spec-workbench-card" aria-labelledby="spec-workbench-title">
-      <header className="spec-workbench-header">
-        <div>
-          <h2 id="spec-workbench-title">Spec Workbench</h2>
-          <p className="muted">
-            Review official artifacts, curate inferred assertions, and export without obscuring provenance.
-          </p>
-        </div>
+  const drafted = draftsReviewQueue(sections?.document ?? null, curatedDraftStates(curated)).total;
+  const controls = (
         <div className="spec-workbench-controls">
           {onOpenPackets && <button type="button" onClick={onOpenPackets}>Agent work packets</button>}
           <div className="flow-mode-toggle" aria-label="Official spec export mode">
@@ -216,6 +216,17 @@ export function SpecWorkbench({
             Export bundle
           </button>
         </div>
+  );
+
+  return (
+    <section className="card spec-workbench-card" aria-labelledby="spec-workbench-title">
+      <header className="spec-workbench-header">
+        <div>
+          <h2 id="spec-workbench-title">Spec Workbench</h2>
+          <p className="muted">
+            Read what was recovered, review what the agents drafted, and export.
+          </p>
+        </div>
       </header>
 
       {error && <p className="error spec-workbench-error">{error}</p>}
@@ -225,6 +236,25 @@ export function SpecWorkbench({
         </p>
       ) : (
         <>
+          {sections && (
+            <DraftsReview
+              document={sections.document}
+              curated={curated ?? null}
+              busy={busy || sections.busy}
+              canReview={sections.canReview}
+              onReview={sections.onReview}
+              onExport={() => onExportBundle(bundle)}
+            />
+          )}
+          <details className="home-details spec-details" open={(detailsOpen ?? (!sections || drafted === 0)) || undefined}>
+          <summary>
+            <span className="home-details-title">Show details</span>
+            <span className="home-details-summary">
+              {bundle.artifacts.length} documents · export options · evidence and ids
+            </span>
+          </summary>
+          <div className="home-details-body">
+          {controls}
           <div className="spec-workbench-summary" role="status">
             <span>{bundle.artifacts.length} artifacts</span>
             <span>{bundle.assertion_count} visible assertions</span>
@@ -573,6 +603,8 @@ export function SpecWorkbench({
               </article>
             )}
           </div>
+          </div>
+          </details>
         </>
       )}
     </section>
