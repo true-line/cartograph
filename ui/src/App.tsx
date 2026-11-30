@@ -816,8 +816,8 @@ export default function App() {
     switch (view) {
       case 'workspace':
         return (
-          <>
             <WorkspaceSurface
+              awaitingReview={stagedError || (stagedLoading && stagedProposals.length === 0) ? null : awaitingCuration(stagedProposals)}
               loading={backend === 'unknown'}
               systemContents={systemContents}
               registeredSources={primarySource.sources}
@@ -832,7 +832,7 @@ export default function App() {
               onProvenance={() => navigate('prov')}
               onOpenArtifact={() => navigate('spec')}
               onInvestigate={() => navigate('investigations')}
-            />
+            >
             <div className="card-grid utility">
               <GraphStatsCard
                 stats={stats}
@@ -879,7 +879,7 @@ export default function App() {
                 onSelectEdge={selectEdgeSubject}
               />
             </div>
-          </>
+            </WorkspaceSurface>
         );
       case 'investigations':
         return <InvestigationsSurface state={investigations} activity={specialistActivity}
