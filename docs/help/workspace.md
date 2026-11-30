@@ -1,9 +1,25 @@
 # Workspace
 
-The landing surface after a recovery: the honest outcome (Full, Partial, or
+**Home** in the left rail. It tells you where things stand in one sentence
+and offers one main action:
+
+- With nothing mapped: **Connect a target**.
+- With missing links: **Fix N missing links**.
+- With agent suggestions waiting for a decision: **Review N agent
+  suggestions**.
+- With nothing waiting: **Export the documents**.
+
+**Next up** lists the same path in order. A finished step is ticked.
+Exporting is the last step and unlocks when the first two are done; you can
+still export from Drafts earlier, with the missing links marked. The
+suggestion count covers the suggestions loaded so far; if it has not loaded,
+the step says so.
+
+**Show details** opens the rest: the honest outcome (Full, Partial, or
 Inferred recovery), what the current system contains (each repo with its
 commit identity, derived from graph facts), provenance health, and the
-generated artifact set with generation and authority badges.
+generated artifact set with generation and authority badges. It starts open
+when no system is loaded. Everything below is inside it.
 
 - **System contents** lists every repo contributing facts; further ingests
   merge into the same system. Where an ingest of that repo at that commit is
