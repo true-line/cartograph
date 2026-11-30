@@ -47,7 +47,13 @@ describe('drafts review queue', () => {
     expect(queue.reviewed).toBe(1);
   });
 
+  it('carries the host saying older drafts are left out', () => {
+    const document = { ...sectionDocumentFixture([ELIGIBLE_DRAFT]), drafts_truncated: true };
+    expect(draftsReviewQueue(document, states).truncated).toBe(true);
+    expect(draftsReviewQueue(sectionDocumentFixture(), states).truncated).toBe(false);
+  });
+
   it('is empty without a document', () => {
-    expect(draftsReviewQueue(null, states)).toEqual({ sections: [], waiting: [], total: 0, reviewed: 0, notDrafted: 0 });
+    expect(draftsReviewQueue(null, states)).toEqual({ sections: [], waiting: [], total: 0, reviewed: 0, notDrafted: 0, truncated: false });
   });
 });

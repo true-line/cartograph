@@ -56,8 +56,11 @@ export const ReviewLeadsTheScreen: Story = {
 
     await userEvent.click(card.getByRole('button', { name: 'Accept' }));
     await expect(args.onReview).toHaveBeenLastCalledWith(SUCCESSOR_DRAFT, 'accepted', null);
-    await userEvent.click(card.getByRole('button', { name: 'Return to agent' }));
-    await expect(args.onReview).toHaveBeenLastCalledWith(SUCCESSOR_DRAFT, 'returned', null);
+    // This draft replaces a returned one. The host does not let such a
+    // draft be returned again, so the second action is Reject.
+    await expect(card.queryByRole('button', { name: 'Return to agent' })).not.toBeInTheDocument();
+    await userEvent.click(card.getByRole('button', { name: 'Reject' }));
+    await expect(args.onReview).toHaveBeenLastCalledWith(SUCCESSOR_DRAFT, 'rejected', null);
   },
 };
 
@@ -70,6 +73,9 @@ export const ReviewNextWalksTheWaitingDrafts: Story = {
     await expect(card.getByText('An administrator can check out an order.')).toBeVisible();
     await userEvent.click(card.getByRole('button', { name: 'Accept' }));
     await expect(args.onReview).toHaveBeenLastCalledWith(PENDING_DRAFT, 'accepted', null);
+    // A first draft can go back to the agent.
+    await userEvent.click(card.getByRole('button', { name: 'Return to agent' }));
+    await expect(args.onReview).toHaveBeenLastCalledWith(PENDING_DRAFT, 'returned', null);
     await userEvent.click(canvas.getByRole('button', { name: 'Review next draft' }));
     await expect(canvas.getByRole('article', { name: 'Purpose and scope of the system' })).toBeVisible();
   },
@@ -137,8 +143,26 @@ export const CoreUnavailableDisablesReview: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getByRole('button', { name: 'Accept' })).toBeDisabled();
-    await expect(canvas.getByRole('button', { name: 'Return to agent' })).toBeDisabled();
+    await expect(canvas.getByRole('button', { name: 'Reject' })).toBeDisabled();
     await expect(canvas.getByText('Connect to the core to review.')).toBeVisible();
+  },
+};
+
+// AC-2004: when the host leaves older drafts out of its view, the screen
+// never says every draft is reviewed and the lead does not export.
+export const OlderDraftsLeftOutNeverSaysDone: Story = {
+  args: { document: { ...sectionDocumentFixture([ELIGIBLE_DRAFT]), drafts_truncated: true } },
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getByText('1 of 1 newest drafts reviewed')).toBeVisible();
+    await expect(
+      canvas.getByRole('heading', { name: 'The drafts shown here are reviewed. Older ones are not listed.' }),
+    ).toBeVisible();
+    await expect(canvas.queryByText('Every draft is reviewed.')).not.toBeInTheDocument();
+    await expect(canvas.getByRole('button', { name: 'Export the documents' })).toBeDisabled();
+    await expect(canvas.queryByRole('button', { name: 'Review next draft' })).not.toBeInTheDocument();
+    await expect(canvas.getByText(/More drafts are stored than are shown here/)).toBeVisible();
+    await expect(args.onExport).not.toHaveBeenCalled();
   },
 };
 

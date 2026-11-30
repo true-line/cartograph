@@ -41,7 +41,9 @@ export function DraftsReview({ document, curated, busy = false, canReview, onRev
     ? queue.sections.find((item) => item.section.drafts.includes(current)) ?? null
     : null;
   const left = queue.waiting.length;
-  const done = left === 0;
+  // The host's view can leave older drafts out; then nothing here can say
+  // every draft is reviewed.
+  const done = left === 0 && !queue.truncated;
 
   const reviewNext = () => {
     if (left === 0) return;
@@ -53,12 +55,14 @@ export function DraftsReview({ document, curated, busy = false, canReview, onRev
     ? 'No section has a draft yet.'
     : done
       ? 'Every draft is reviewed.'
-      : 'Review the drafted sections before you export.';
+      : left === 0
+        ? 'The drafts shown here are reviewed. Older ones are not listed.'
+        : 'Review the drafted sections before you export.';
 
   return (
     <div className="drafts-review" data-testid="drafts-review">
       <div className="drafts-review-progress">
-        <span>{queue.reviewed} of {queue.total} drafts reviewed</span>
+        <span>{queue.reviewed} of {queue.total} {queue.truncated ? 'newest drafts' : 'drafts'} reviewed</span>
         <progress max={Math.max(queue.total, 1)} value={queue.reviewed} aria-label="Drafts reviewed" />
         {queue.sections.length > 0 && (
           <button
@@ -87,7 +91,7 @@ export function DraftsReview({ document, curated, busy = false, canReview, onRev
         >
           Export the documents
         </button>
-        {!done && !(left === 1 && current?.review_decision === null) && (
+        {left > 0 && !(left === 1 && current?.review_decision === null) && (
           <button type="button" onClick={reviewNext}>
             Review next draft
           </button>
@@ -96,7 +100,9 @@ export function DraftsReview({ document, curated, busy = false, canReview, onRev
       <p className="muted drafts-review-note">
         {done
           ? 'Exports what was recovered, with every accepted draft marked as written by an agent.'
-          : `Available when every draft is reviewed. ${left} ${left === 1 ? 'draft is' : 'drafts are'} waiting.`}
+          : left === 0
+            ? 'More drafts are stored than are shown here, so this screen cannot say every draft is reviewed. The full export is under "Show details".'
+            : `Available when every draft is reviewed. ${left} ${left === 1 ? 'draft is' : 'drafts are'} waiting.`}
       </p>
 
       {queue.sections.length > 0 && current && currentSection && (
@@ -164,13 +170,15 @@ export function DraftsReview({ document, curated, busy = false, canReview, onRev
                 >
                   Accept
                 </button>
+                {/* The host refuses to return a draft that replaces another;
+                    such a draft is accepted or rejected. */}
                 <button
                   type="button"
                   className="secondary-button"
                   disabled={busy || !canReview}
-                  onClick={() => onReview(current, 'returned', null)}
+                  onClick={() => onReview(current, current.replaces === null ? 'returned' : 'rejected', null)}
                 >
-                  Return to agent
+                  {current.replaces === null ? 'Return to agent' : 'Reject'}
                 </button>
                 {!canReview && <span className="muted">Connect to the core to review.</span>}
               </div>

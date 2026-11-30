@@ -7,9 +7,11 @@ sections, it starts with their review:
   what it needs: **Needs your review**, **Needs a new draft** (the code
   changed after you accepted it), **Ready**, or **Returned to the agent**.
 - Read one draft at a time. **Accept** puts it in the documents, still marked
-  as an agent's guess. **Return to agent** keeps it out.
+  as an agent's guess. **Return to agent** keeps it out. A draft that replaces
+  an earlier one offers **Reject** instead.
 - **Show ids** shows the facts each sentence cites.
 - **Export the documents** is available once every draft is reviewed.
+  If more drafts are stored than the screen shows, it stays unavailable here.
   **Show details** has the documents themselves, the export mode and the
   full export at any time.
 

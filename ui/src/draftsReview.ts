@@ -31,6 +31,9 @@ export interface DraftsReviewQueue {
   reviewed: number;
   /** Sections an agent may draft that have no draft stored. */
   notDrafted: number;
+  /** The host left older drafts out of its view, so the counts above are
+   *  of the drafts shown and say nothing about the rest. */
+  truncated: boolean;
 }
 
 const NEEDS_REDRAFT = new Set<CuratedDraftRow['state']>(['stale', 'unresolvable', 'conflicted']);
@@ -77,5 +80,6 @@ export function draftsReviewQueue(
     total: drafts.length,
     reviewed: drafts.length - waiting.length,
     notDrafted: all.filter((section) => section.drafted && section.drafts.length === 0).length,
+    truncated: document?.drafts_truncated ?? false,
   };
 }
