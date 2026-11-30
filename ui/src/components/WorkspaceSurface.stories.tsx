@@ -81,11 +81,88 @@ const meta = {
     onTriageGaps: fn(),
     onProvenance: fn(),
     onOpenArtifact: fn(),
+    // The stories below read the details; the Home stories close them.
+    detailsOpen: true,
   },
 } satisfies Meta<typeof WorkspaceSurface>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
+
+// AC-2002: Home says one thing and offers one main action; the rest waits
+// behind "Show details".
+export const HomeLeadsWithMissingLinks: Story = {
+  args: { detailsOpen: false, awaitingReview: 11, onReview: fn() },
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement);
+    const hero = within(canvas.getByTestId('home-hero'));
+    await expect(hero.getByText(/image-trail · Ready to review$/)).toBeVisible();
+    await expect(hero.getByRole('heading', { name: 'Your map is ready. 3 links need you before you export.' })).toBeVisible();
+    // One main action.
+    await expect(hero.getAllByRole('button')).toHaveLength(1);
+    await userEvent.click(hero.getByRole('button', { name: 'Fix 3 missing links' }));
+    await expect(args.onTriageGaps).toHaveBeenCalledTimes(1);
+
+    const steps = within(canvas.getByRole('list', { name: 'Next up' })).getAllByRole('listitem');
+    await expect(steps).toHaveLength(3);
+    await expect(steps[0]).toHaveTextContent('Fix 3 missing links');
+    await expect(within(steps[0]).getByText('Missing link')).toHaveClass('tier-badge', 'tier-gap');
+    await expect(steps[1]).toHaveTextContent('Review 11 agent suggestions');
+    await expect(within(steps[1]).getByText('Guess')).toHaveClass('tier-badge', 'tier-inferredweak');
+    await userEvent.click(within(steps[1]).getByRole('button', { name: 'Review: Review 11 agent suggestions' }));
+    await expect(args.onReview).toHaveBeenCalledTimes(1);
+    // Export waits for the first two steps.
+    await expect(steps[2]).toHaveTextContent('Unlocks after steps 1–2');
+    await expect(within(steps[2]).getByRole('button', { name: 'Export: Export the documents' })).toBeDisabled();
+    await expect(args.onOpenArtifact).not.toHaveBeenCalled();
+
+    // The tier counts and document cards are collapsed until asked for.
+    const details = canvasElement.querySelector('details.home-details') as HTMLDetailsElement;
+    await expect(details.open).toBe(false);
+    await expect(canvas.getByTestId('prov-health')).not.toBeVisible();
+    await expect(canvas.getByText('134 facts · 73% confirmed')).toBeVisible();
+    await userEvent.click(canvas.getByText('Show details'));
+    await expect(details.open).toBe(true);
+    await expect(canvas.getByTestId('prov-health')).toBeVisible();
+    await expect(canvas.getByRole('button', { name: 'Re-ingest' })).toBeVisible();
+  },
+};
+
+// AC-2002: with nothing waiting, the one action is the export.
+export const HomeReadyToExport: Story = {
+  args: {
+    detailsOpen: false,
+    awaitingReview: 0,
+    findings: { ...FINDINGS, gaps: 0, unsupported: 0, no_evidence: 0, open_findings: 0 },
+  },
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement);
+    const hero = within(canvas.getByTestId('home-hero'));
+    await expect(hero.getByText(/image-trail · Ready to export$/)).toBeVisible();
+    const steps = within(canvas.getByRole('list', { name: 'Next up' })).getAllByRole('listitem');
+    await expect(steps[0]).toHaveTextContent('None left');
+    await expect(steps[1]).toHaveTextContent('None waiting');
+    await expect(within(steps[2]).getByRole('button', { name: 'Export: Export the documents' })).toBeEnabled();
+    await userEvent.click(hero.getByRole('button', { name: 'Export the documents' }));
+    await expect(args.onOpenArtifact).toHaveBeenCalledTimes(1);
+  },
+};
+
+// AC-2002: an unknown suggestion count is never shown as "none waiting".
+export const HomeDoesNotGuessTheReviewCount: Story = {
+  args: {
+    detailsOpen: false,
+    awaitingReview: null,
+    findings: { ...FINDINGS, gaps: 0, unsupported: 0, no_evidence: 0, open_findings: 0 },
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const steps = within(canvas.getByRole('list', { name: 'Next up' })).getAllByRole('listitem');
+    await expect(steps[1]).toHaveTextContent('Count not loaded yet');
+    await expect(within(steps[2]).getByRole('button', { name: 'Export: Export the documents' })).toBeDisabled();
+    await expect(within(canvas.getByTestId('home-hero')).getByRole('button', { name: 'Review agent suggestions' })).toBeVisible();
+  },
+};
 
 export const OpenInvestigations: Story = {
   // AC-0190: investigations are part of Workspace, with the stable rail intact.
@@ -121,7 +198,7 @@ export const PartialRecovery: Story = {
     // The honest tally: findings are listed explicitly, never guessed. The
     // badge reports the weakest tier present (11 InferredWeak facts here).
     await expect(canvas.getByText('Partial recovery')).toBeInTheDocument();
-    await expect(canvas.getByText('InferredWeak overall')).toBeInTheDocument();
+    await expect(canvas.getByText('Guess overall')).toBeInTheDocument();
     const outcome = within(canvas.getByTestId('outcome-card'));
     await expect(outcome.getByText('6 open findings')).toBeInTheDocument();
     // #164: outcome jargon and artifact authority explain themselves.
@@ -773,7 +850,7 @@ export const RelaunchNamesThePersistedSystem: Story = {
   args: { summary: null, systemContents: LOCAL_SOURCE },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getByRole('heading', { level: 2, name: 'simplelogin' })).toBeInTheDocument();
+    await expect(canvas.getByRole('heading', { level: 3, name: 'simplelogin' })).toBeInTheDocument();
     await expect(canvas.queryByText('Ingested system')).not.toBeInTheDocument();
   },
 };
@@ -784,7 +861,7 @@ export const FirstReadSaysItIsLoading: Story = {
   args: { summary: null, findings: null, bundle: null, systemContents: [], loading: true },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getByRole('heading', { level: 2, name: 'Loading the recovered system…' })).toBeInTheDocument();
+    await expect(canvas.getByRole('heading', { level: 3, name: 'Loading the recovered system…' })).toBeInTheDocument();
     await expect(canvas.queryByText('No system yet')).not.toBeInTheDocument();
   },
 };
@@ -851,7 +928,7 @@ export const CoverageNamesASourceWithNoFacts: Story = {
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getByRole('heading', { level: 2, name: 'empty-folder' })).toBeInTheDocument();
+    await expect(canvas.getByRole('heading', { level: 3, name: 'empty-folder' })).toBeInTheDocument();
     const inventory = canvas.getByTestId('coverage-inventory');
     await expect(within(inventory).getByText('empty-folder')).toHaveAttribute('title', LOCAL_KEY);
     await expect(canvasElement).not.toHaveTextContent(/local\/src_/);
