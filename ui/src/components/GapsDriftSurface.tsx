@@ -380,6 +380,8 @@ export function GapsDriftSurface({
         onOpenGap={onOpenGap}
         onDecideProposal={onDecideProposal}
         onOpenProposal={proposalHistory?.onOpen}
+        proposalsComplete={!proposalHistory || (!proposalHistory.hasMore && !proposalHistory.loading && !proposalHistory.error)}
+        onLoadProposals={proposalHistory && (proposalHistory.hasMore ? proposalHistory.onLoadMore : proposalHistory.onRefresh)}
         allowedEdgeLabels={allowedEdgeLabels}
       />
       <details className="home-details register-details" open={registerOpen || initialTab !== 'lanes' || undefined}>

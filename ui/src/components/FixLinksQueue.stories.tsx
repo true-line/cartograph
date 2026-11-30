@@ -126,6 +126,32 @@ export const AgentCannotSuggest: Story = {
   },
 };
 
+// AC-2003: a gap that is an edge has no resolution step, so it offers no
+// search either.
+export const EdgeGapOffersNoSearch: Story = {
+  args: { proposals: [], gaps: [{ ...GAPS[0], id: 'edge:gap:upload' }] },
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.queryByRole('button', { name: 'Find a suggestion' })).not.toBeInTheDocument();
+    await userEvent.click(canvas.getByRole('button', { name: 'Look at this link' }));
+    await expect(args.onOpenGap).toHaveBeenCalledTimes(1);
+  },
+};
+
+// AC-2003: while not every staged suggestion is loaded, a link is never said
+// to have none; the action loads the rest.
+export const SuggestionsNotAllLoaded: Story = {
+  args: { proposals: [], proposalsComplete: false, onLoadProposals: fn() },
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getByText(/Earlier suggestions are not all loaded/)).toBeVisible();
+    await expect(canvas.queryByText('No suggestion yet.')).not.toBeInTheDocument();
+    await expect(canvas.queryByRole('button', { name: 'Find a suggestion' })).not.toBeInTheDocument();
+    await userEvent.click(canvas.getByRole('button', { name: 'Load earlier suggestions' }));
+    await expect(args.onLoadProposals).toHaveBeenCalledTimes(1);
+  },
+};
+
 // AC-2003: Skip moves on without deciding; skipped links come back.
 export const SkipComesBack: Story = {
   args: { proposals: [] },

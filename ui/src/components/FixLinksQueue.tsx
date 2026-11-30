@@ -17,6 +17,12 @@ export interface FixLinksQueueProps {
   onOpenProposal?: (proposal: StagedProposal) => void;
   /** Edge labels the agent may currently suggest; null while not loaded. */
   allowedEdgeLabels?: string[] | null;
+  /** False while `proposals` is not every staged suggestion: more pages
+   *  exist, a read is running or the last one failed. A link is then never
+   *  said to have no suggestion. */
+  proposalsComplete?: boolean;
+  /** Read the suggestions that are not loaded yet. */
+  onLoadProposals?: () => void;
 }
 
 /** How many waiting links the "Up next" list names before it counts the rest. */
@@ -45,6 +51,8 @@ export function FixLinksQueue({
   onDecideProposal,
   onOpenProposal,
   allowedEdgeLabels = null,
+  proposalsComplete = true,
+  onLoadProposals,
 }: FixLinksQueueProps) {
   const [skipped, setSkipped] = useState<ReadonlySet<string>>(new Set());
   const [busy, setBusy] = useState(false);
@@ -87,7 +95,9 @@ export function FixLinksQueue({
   const position = queue.length - waiting.length + 1;
   const suggestion =
     proposals.find((proposal) => proposal.gap_id === current.subject_id && proposal.review_decision === null) ?? null;
-  const canSuggest = isEscalatable(current, allowedEdgeLabels);
+  // Only a Gap node has a resolution step to open; a gap that is an edge
+  // opens its evidence instead.
+  const canSuggest = current.id.startsWith('node:') && isEscalatable(current, allowedEdgeLabels);
   const reason = omissionLabel(current);
   const skip = () => {
     setError(null);
@@ -161,6 +171,22 @@ export function FixLinksQueue({
             <p className="muted fix-links-note">
               Accepting records your review. It stays a suggestion and is never shown as confirmed.
             </p>
+          </div>
+        ) : !proposalsComplete ? (
+          // Not every staged suggestion is loaded, so this link may already
+          // have one, or an accepted one: say so and offer to load them.
+          <div className="fix-links-suggestion empty" data-testid="fix-links-suggestion">
+            <p>Earlier suggestions are not all loaded, so this link may already have one.</p>
+            <div className="fix-links-actions">
+              {onLoadProposals && (
+                <button type="button" onClick={onLoadProposals}>
+                  Load earlier suggestions
+                </button>
+              )}
+              <button type="button" className="fix-links-skip" onClick={skip}>
+                Skip
+              </button>
+            </div>
           </div>
         ) : (
           <div className="fix-links-suggestion empty" data-testid="fix-links-suggestion">
