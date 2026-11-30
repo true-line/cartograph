@@ -3,6 +3,7 @@ import { expect, fn, userEvent, within } from 'storybook/test';
 import { SettingsSurface } from './SettingsSurface';
 import type { AdapterInventory, CloudDisclosure, IngestParallelism, TierSettings } from '../store';
 import { IS_MAC } from '../shortcuts';
+import { readShowTierCodes, writeShowTierCodes } from '../tierLabels';
 
 /** Mirrors `ingest::preflight::INSTALLED_ADAPTERS`/`PLANNED_ADAPTERS`. */
 const INVENTORY: AdapterInventory = {
@@ -182,6 +183,24 @@ export const DispatchHintCanBeTurnedBackOn: Story = {
     await expect(toggle).not.toBeChecked();
     await userEvent.click(toggle);
     await expect(args.onQuickDispatchHintChange).toHaveBeenCalledWith(true);
+  },
+};
+
+// AC-2000: "Show tier codes" is on by default; turning it off is remembered.
+export const TierCodesCanBeHidden: Story = {
+  args: { ...LocalOnlyDefaults.args },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    writeShowTierCodes(true);
+    const toggle = await canvas.findByRole('checkbox', { name: 'Show tier codes' });
+    try {
+      await expect(toggle).toBeChecked();
+      await userEvent.click(toggle);
+      await expect(toggle).not.toBeChecked();
+      await expect(readShowTierCodes()).toBe(false);
+    } finally {
+      writeShowTierCodes(true);
+    }
   },
 };
 

@@ -232,7 +232,7 @@ function DraftCard({
       {/* R-INT-2: the tier and confidence in words and with the shared
           badge. Acceptance never raises them (R-INT-3). */}
       <p className="document-draft-annotation">
-        <span className="curated-tier">T3</span> <TierBadge tier="InferredWeak" /> Written by{' '}
+        <TierBadge tier="InferredWeak" producer="Agentic" /> Written by{' '}
         <code>{draft.origin.role}</code>.{' '}
         {decision === 'accepted'
           ? 'Human-reviewed: accepted. Acceptance does not raise the tier.'

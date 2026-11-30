@@ -20,6 +20,7 @@ import {
 } from './SpecDiagramView';
 import { renderArtifactMarkdown } from '../markdownView';
 import { TierBadge, methodLabel } from './TierBadge';
+import { plainTierText } from '../tierLabels';
 import { CuratedSection } from './CuratedSection';
 import { SectionDocumentView } from './SectionDocumentView';
 import type { SectionDocumentViewProps } from './SectionDocumentView';
@@ -71,21 +72,6 @@ export function shortContentId(contentId: string): string {
 
 function isInferred(tier: Tier): boolean {
   return tier === 'InferredStrong' || tier === 'InferredWeak';
-}
-
-function producerLabel(tier: string): string {
-  switch (tier) {
-    case 'Deterministic':
-      return 'T0';
-    case 'Dynamic':
-      return 'T1';
-    case 'Semantic':
-      return 'T2';
-    case 'Agentic':
-      return 'T3';
-    default:
-      return tier;
-  }
 }
 
 /** Doc-list count chip (handoff 04): unit named per document, alert tone for
@@ -527,7 +513,7 @@ export function SpecWorkbench({
                                     </button>
                                   ))}
                                   <span className="spec-lock-note">
-                                    Confirmed {producerLabel(provenance.tier)} — locked, read-only
+                                    {plainTierText('Confirmed', provenance.tier)} — locked, read-only
                                   </span>
                                 </div>
                               </div>

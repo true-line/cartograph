@@ -280,7 +280,7 @@ export const FullArtifactSetAndInlineProvenance: Story = {
     );
     const observed = within(detail.getByText(SOURCE_RULE.summary).closest('li') as HTMLElement);
     await expect(observed.getByRole('button', { name: 'Accept' })).toBeDisabled();
-    await expect(observed.getByText('Confirmed T0 — locked, read-only')).toBeInTheDocument();
+    await expect(observed.getByText('Confirmed in code · T0 — locked, read-only')).toBeInTheDocument();
     await userEvent.click(detail.getByRole('button', { name: 'Copy artifact' }));
     await expect(args.onCopyArtifact).toHaveBeenCalledWith(SOURCE_RULE_ARTIFACT);
   },
@@ -400,7 +400,7 @@ export const ConfirmedBlocksAreLockedNotHidden: Story = {
       await expect(control).toBeDisabled();
       await expect(control).toHaveAttribute('aria-disabled', 'true');
     }
-    await expect(locked.getByText('Confirmed T0 — locked, read-only')).toBeInTheDocument();
+    await expect(locked.getByText('Confirmed in code · T0 — locked, read-only')).toBeInTheDocument();
 
     const curatable = within(
       canvas.getByText('ADR: asynchronous fulfillment').closest('li') as HTMLElement,
