@@ -1483,6 +1483,23 @@ export const ShellNavigation: Story = {
       await expect(canvas.getByRole('button', { name: 'Explore' })).toHaveAttribute('aria-current', 'page');
       await expect(canvas.queryByRole('alert')).not.toBeInTheDocument();
     }
+    // Explore's tabs switch between the same four surfaces (AC-2005), and
+    // no other step shows them.
+    await userEvent.click(canvas.getByRole('button', { name: 'Explore' }));
+    const tabs = () => within(canvas.getByRole('navigation', { name: 'Explore' }));
+    for (const [tab, surface] of [
+      ['Flows', 'Flows'],
+      ['Sources', 'Provenance & Eval'],
+      ['Activity', 'Jobs'],
+      ['Map', 'Atlas'],
+    ]) {
+      await userEvent.click(tabs().getByRole('button', { name: tab }));
+      await expect(breadcrumb().getByText(surface)).toBeInTheDocument();
+      await expect(tabs().getByRole('button', { name: tab })).toHaveAttribute('aria-current', 'page');
+      await expect(canvas.queryByRole('alert')).not.toBeInTheDocument();
+    }
+    await userEvent.click(canvas.getByRole('button', { name: 'Home' }));
+    await expect(canvas.queryByRole('navigation', { name: 'Explore' })).not.toBeInTheDocument();
 
     // The Legend popover is reachable from the header.
     await userEvent.click(canvas.getByRole('button', { name: /legend/i }));

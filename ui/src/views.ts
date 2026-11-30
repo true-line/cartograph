@@ -115,6 +115,29 @@ export const RAIL_ITEMS: readonly RailItem[] = [
   },
 ] as const;
 
+/** One tab of Explore (AC-2005): a plain name for an existing surface. */
+export interface ExploreTab {
+  id: SurfaceView;
+  label: string;
+  /** What the tab is for, as the sentence above it. */
+  sentence: string;
+}
+
+/** The four surfaces under Explore, in the order a person reads a system:
+ *  the whole picture, one path through it, where a fact came from, and what
+ *  is running. */
+export const EXPLORE_TABS: readonly ExploreTab[] = [
+  { id: 'atlas', label: 'Map', sentence: 'See how your screens, APIs, and storage connect.' },
+  { id: 'flows', label: 'Flows', sentence: 'Follow one request from start to finish.' },
+  { id: 'prov', label: 'Sources', sentence: 'See where each fact came from.' },
+  { id: 'jobs', label: 'Activity', sentence: 'See what the scanner and the agents are doing.' },
+] as const;
+
+/** The Explore tab a view is, if it is one. */
+export function exploreTab(view: SurfaceView): ExploreTab | null {
+  return EXPLORE_TABS.find((tab) => tab.id === view) ?? null;
+}
+
 /** Settings sits apart, at the bottom of the rail. */
 export const RAIL_SETTINGS: RailItem = {
   id: 'settings',

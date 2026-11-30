@@ -6,6 +6,7 @@ import { tierDistribution, useAppStore } from './store';
 import { createRepositoryLabeler, systemDisplayName } from './repositoryLabels';
 import { curatedRecordStatuses } from './curated';
 import { railSurface, SURFACES, surfaceLabel, type SurfaceView } from './views';
+import { ExploreTabs } from './components/ExploreTabs';
 import { NavRail } from './components/NavRail';
 import { ShellHeader, type Scope } from './components/ShellHeader';
 import { StatusBar } from './components/StatusBar';
@@ -1229,6 +1230,12 @@ export default function App() {
         <main className="shell-content">
           <KnowledgePhaseNotice available={backend === 'up'} />
           <WorkPacketTray state={packets} showError={view !== 'packets'} onOpen={() => navigate('packets')} />
+          <ExploreTabs
+            active={view}
+            onNavigate={navigate}
+            missingLinks={findings?.gaps ?? 0}
+            onFixLinks={() => navigate('gaps')}
+          />
           <RouteErrorBoundary view={view}>{surface}</RouteErrorBoundary>
         </main>
         <StatusBar
