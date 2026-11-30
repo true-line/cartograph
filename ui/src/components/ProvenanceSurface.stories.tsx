@@ -111,7 +111,7 @@ export const FullPicture: Story = {
     // nothing depends on color alone.
     await expect(
       canvas.getByRole('img', {
-        name: /134 graph facts: 98 Confirmed, 22 Inferred Strong, 11 Inferred Weak, 3 Gap, 0 unattributed; plus 2 unsupported patterns/,
+        name: /134 graph facts: 98 Confirmed, 22 Likely, 11 Guess, 3 Missing link, 0 unattributed; plus 2 unsupported patterns/,
       }),
     ).toBeInTheDocument();
     // The legend keeps register findings distinct from graph facts.

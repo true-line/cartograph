@@ -14,7 +14,7 @@ export function InvestigationMessageMeta({ citationIds, citations }: {
         (citation.origin?.kind === 'captured_primary_source' || citation.origin?.kind === 'working_tree_unverified') && citation.source != null);
   const graphCount = records?.filter((citation) => citation.origin?.kind === 'graph_metadata').length ?? 0;
   return <p className="muted" role="group" aria-label="Specialist message evidence">
-    T3 / <TierBadge tier="InferredWeak" /> · <span className="material-symbols-outlined" aria-hidden="true">link</span>{' '}
+    <TierBadge tier="InferredWeak" producer="Agentic" /> · <span className="material-symbols-outlined" aria-hidden="true">link</span>{' '}
     {complete ? `${ids.size - graphCount} source citations · ${graphCount} graph citations` : 'Citation metadata unavailable'}
   </p>;
 }

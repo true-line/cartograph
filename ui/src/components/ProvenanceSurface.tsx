@@ -41,9 +41,9 @@ function familyStatus(evaluation: EvalResult['evaluation'], status: Evaluation['
 
 const TIER_SEGMENTS = [
   { key: 'confirmed', label: 'Confirmed', className: 'seg-confirmed' },
-  { key: 'inferredStrong', label: 'Inferred Strong', className: 'seg-inferred-strong' },
-  { key: 'inferredWeak', label: 'Inferred Weak', className: 'seg-inferred-weak' },
-  { key: 'gap', label: 'Gap', className: 'seg-gap' },
+  { key: 'inferredStrong', label: 'Likely', className: 'seg-inferred-strong' },
+  { key: 'inferredWeak', label: 'Guess', className: 'seg-inferred-weak' },
+  { key: 'gap', label: 'Missing link', className: 'seg-gap' },
   // Facts with no valid provenance are still facts — the chart must
   // account for every one of the N it claims to describe.
   { key: 'unattributed', label: 'Unattributed', className: 'seg-unattributed' },
@@ -106,7 +106,7 @@ export function ProvenanceSurface({
       <div
         className="tier-bar"
         role="img"
-        aria-label={`Tier distribution of ${facts} graph facts: ${distribution.confirmed} Confirmed, ${distribution.inferredStrong} Inferred Strong, ${distribution.inferredWeak} Inferred Weak, ${distribution.gap} Gap, ${distribution.unattributed} unattributed; plus ${unsupported} unsupported patterns in the register`}
+        aria-label={`Tier distribution of ${facts} graph facts: ${distribution.confirmed} Confirmed, ${distribution.inferredStrong} Likely, ${distribution.inferredWeak} Guess, ${distribution.gap} Missing link, ${distribution.unattributed} unattributed; plus ${unsupported} unsupported patterns in the register`}
       >
         {TIER_SEGMENTS.map((segment) => (
           <div
@@ -244,7 +244,7 @@ export function ProvenanceSurface({
                   key={record.id}
                   className="history-col"
                   role="img"
-                  aria-label={`Ingest ${record.id} of ${record.repo} at ${record.commit_sha}: ${record.graph_facts} facts — ${record.confirmed} Confirmed, ${record.inferred_strong} Inferred Strong, ${record.inferred_weak} Inferred Weak, ${record.gap} Gap; hash ${record.content_hash.slice(0, 8)}`}
+                  aria-label={`Ingest ${record.id} of ${record.repo} at ${record.commit_sha}: ${record.graph_facts} facts — ${record.confirmed} Confirmed, ${record.inferred_strong} Likely, ${record.inferred_weak} Guess, ${record.gap} Missing link; hash ${record.content_hash.slice(0, 8)}`}
                 >
                   <div
                     className="history-stack"

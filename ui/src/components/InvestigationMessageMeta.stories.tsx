@@ -25,7 +25,7 @@ export const CountsRequireCompleteMetadata: Story = {
       await expect(canvas.getByRole('region', { name })).toHaveTextContent('Citation metadata unavailable');
     }
     const group = within(canvas.getByRole('region', { name: 'Mixed' })).getByRole('group');
-    await expect(group).toHaveTextContent('T3 / Inferred (weak)');
+    await expect(group).toHaveTextContent('GuessT3');
     await expect(group.querySelector('.tier-inferredweak')).toBeVisible();
     const token = document.createElement('span');
     token.style.color = 'var(--tier-inferred-weak)'; group.append(token);
