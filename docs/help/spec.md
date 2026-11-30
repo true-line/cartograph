@@ -1,5 +1,20 @@
 # Spec Workbench
 
+**Drafts** in the left rail opens this screen. When agents have drafted
+sections, it starts with their review:
+
+- The top line says how many drafts are reviewed. Each drafted section says
+  what it needs: **Needs your review**, **Needs a new draft** (the code
+  changed after you accepted it), **Ready**, or **Returned to the agent**.
+- Read one draft at a time. **Accept** puts it in the documents, still marked
+  as an agent's guess. **Return to agent** keeps it out. A draft that replaces
+  an earlier one offers **Reject** instead.
+- **Show ids** shows the facts each sentence cites.
+- **Export the documents** is available once every draft is reviewed.
+  If more drafts are stored than the screen shows, it stays unavailable here.
+  **Show details** has the documents themselves, the export mode and the
+  full export at any time.
+
 The generated official artifacts (user stories, flow dossiers, topology, gap
 register, ADRs, endpoint permissions, endpoint inventory, pipelines, configuration keys, external services, environments, curated items, product specification, coverage, fact index) with T0-locked semantics:
 deterministic facts cannot be edited away, only annotated. Curation decisions (accept / reject / annotate)

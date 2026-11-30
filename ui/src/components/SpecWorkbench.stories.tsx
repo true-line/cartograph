@@ -5,6 +5,7 @@ import type { SpecArtifact, SpecAssertion, SpecBundle, SpecViewBundle } from '..
 import { STRUCTURED_VIEW_UNAVAILABLE_NOTICE } from './SpecDiagramView';
 import { SpecWorkbench } from './SpecWorkbench';
 import { CURATED_REVISION, curatedReadFixture } from '../curatedFixtures';
+import { ELIGIBLE_DRAFT, curatedReadWithDrafts, sectionDocumentFixture } from '../sectionDocumentFixtures';
 
 const CONFIRMED: SpecAssertion = {
   id: 'node:cap:orders',
@@ -945,5 +946,53 @@ export const FindingAndAssertionRowCountsAreDistinct: Story = {
     );
     await userEvent.click(canvas.getByRole('button', { name: 'Export bundle' }));
     await expect(args.onExportBundle).toHaveBeenCalledWith(args.bundle);
+  },
+};
+
+const REVIEW = { busy: false, error: null, canReview: true, onReview: fn() };
+
+// AC-2004: while drafts wait, the review leads and the documents, export
+// options and ids are collapsed under "Show details".
+export const ReviewLeadsAndDetailsAreCollapsed: Story = {
+  args: {
+    curated: curatedReadWithDrafts(),
+    sections: { ...REVIEW, document: sectionDocumentFixture() },
+  },
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getByRole('heading', { name: 'Review the drafted sections before you export.' })).toBeVisible();
+    await expect(canvas.getByRole('button', { name: 'Export the documents' })).toBeDisabled();
+    const details = canvasElement.querySelector('details.spec-details') as HTMLDetailsElement;
+    await expect(details.open).toBe(false);
+    await userEvent.click(canvas.getByText('Show details'));
+    await expect(details.open).toBe(true);
+    await expect(canvas.getByRole('navigation', { name: 'Official spec artifacts' })).toBeVisible();
+    // The full export, with its mode, is unchanged under the details.
+    await userEvent.click(canvas.getByRole('button', { name: 'Export bundle' }));
+    await expect(args.onExportBundle).toHaveBeenCalledWith(args.bundle);
+  },
+};
+
+// AC-2004: with every draft reviewed the lead's one action exports.
+export const ReviewDoneExportsFromTheLead: Story = {
+  args: {
+    curated: curatedReadWithDrafts(),
+    sections: { ...REVIEW, document: sectionDocumentFixture([ELIGIBLE_DRAFT]) },
+  },
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByRole('button', { name: 'Export the documents' }));
+    await expect(args.onExportBundle).toHaveBeenCalledWith(args.bundle);
+  },
+};
+
+// AC-2004: with nothing drafted there is nothing to review, so the
+// documents are open.
+export const NothingDraftedOpensTheDocuments: Story = {
+  args: { sections: { ...REVIEW, document: sectionDocumentFixture([]) } },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getByRole('heading', { name: 'No section has a draft yet.' })).toBeVisible();
+    await expect(canvas.getByRole('navigation', { name: 'Official spec artifacts' })).toBeVisible();
   },
 };

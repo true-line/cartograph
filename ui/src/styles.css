@@ -5704,3 +5704,212 @@ details.investigation-section { display: block; }
 .register-details {
   margin-top: 0.6rem;
 }
+
+/* Drafts review lead (AC-2004). */
+.drafts-review {
+  display: grid;
+  gap: 0.7rem;
+  justify-items: start;
+  padding: 1.2rem 1.4rem 1rem;
+}
+
+.spec-details {
+  margin: 0 1.4rem 1.2rem;
+}
+
+.drafts-review-progress {
+  justify-self: stretch;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.drafts-review-progress progress {
+  width: 160px;
+  height: 4px;
+  accent-color: var(--accent);
+}
+
+.drafts-review-ids {
+  margin-left: auto;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-body);
+  font-size: 0.8rem;
+}
+
+.drafts-review-title {
+  margin: 0;
+  max-width: 24ch;
+  font-size: 1.6rem;
+  line-height: 1.25;
+  color: var(--text);
+}
+
+.drafts-review-main {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.drafts-review-main > button {
+  padding: 0.7rem 1.2rem;
+  font-size: 0.95rem;
+}
+
+.drafts-review-note {
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+.drafts-review-layout {
+  justify-self: stretch;
+  display: grid;
+  grid-template-columns: minmax(200px, 300px) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+  margin-top: 0.6rem;
+}
+
+@media (max-width: 760px) {
+  .drafts-review-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.drafts-review-sections,
+.drafts-review-card {
+  display: grid;
+  gap: 0.4rem;
+  padding: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+}
+
+.drafts-review-sections-title {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin: 0 0 0.3rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.drafts-review-sections > button {
+  display: grid;
+  gap: 0.15rem;
+  justify-items: start;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+}
+
+.drafts-review-sections > button.active {
+  border-color: var(--accent);
+  background: var(--surface-raised, var(--bg));
+}
+
+.drafts-review-section-name {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.drafts-review-status {
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.drafts-review-status.status-ready,
+.drafts-review-pill.status-ready {
+  color: var(--accent);
+}
+
+.drafts-review-status.status-review,
+.drafts-review-pill.status-review {
+  color: var(--tier-inferred-weak);
+}
+
+.drafts-review-status.status-redraft,
+.drafts-review-pill.status-redraft {
+  color: var(--tier-gap);
+}
+
+.drafts-review-status.status-returned,
+.drafts-review-pill.status-returned {
+  color: var(--text-muted);
+}
+
+.drafts-review-card {
+  gap: 0.7rem;
+  padding: 1.3rem 1.5rem;
+  justify-items: start;
+}
+
+.drafts-review-pill {
+  margin: 0;
+  padding: 0.1rem 0.5rem;
+  border: 1px solid currentColor;
+  border-radius: var(--radius-badge);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.drafts-review-card h4 {
+  margin: 0;
+  font-size: 1.15rem;
+  color: var(--text);
+}
+
+.drafts-review-tier {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-body);
+}
+
+.drafts-review-claims {
+  justify-self: stretch;
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.drafts-review-claims > li {
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--border-dim);
+  border-radius: var(--radius-card);
+  line-height: 1.5;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.drafts-review-claim-ids {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.drafts-review-claim-ids code + code {
+  margin-left: 0.4rem;
+}
+
+.drafts-review-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.drafts-review-decided {
+  margin: 0;
+  color: var(--text-body);
+}
