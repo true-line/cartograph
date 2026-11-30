@@ -6,6 +6,7 @@ import {
   AtlasCanvas,
   CY_STYLE,
   displayName,
+  edgeLineClass,
   filterAtlasGraph,
   focusAtlasGraph,
   nodeShapeClass,
@@ -557,6 +558,22 @@ export const ConfigurationReadsShowTheKey: Story = {
     await expect(configReadNodes.map(displayName)).toEqual(['connect', 'DATABASE_URL', UNNAMED_CONFIG_KEY]);
     await expect(filterAtlasGraph(configReadFixture, 'server').nodes).toHaveLength(3);
     await expect(within(canvasElement).getByTestId('atlas-canvas')).toBeInTheDocument();
+  },
+};
+
+// AC-2005: the Map's key says solid = confirmed, dotted = likely, dashed =
+// guess, red = missing link. The edge styles make that true with the colour
+// overlay on or off.
+export const EdgeLineStyleFollowsConfidence: Story = {
+  play: async () => {
+    const lineStyle = (tier: Tier) =>
+      (CY_STYLE.find((rule) => rule.selector === `edge.${edgeLineClass(tier)}`)?.style as
+        Record<string, unknown> | undefined);
+    await expect(lineStyle('Confirmed')).toBeUndefined();
+    await expect(lineStyle('InferredStrong')?.['line-style']).toBe('dotted');
+    await expect(lineStyle('InferredWeak')?.['line-style']).toBe('dashed');
+    await expect(lineStyle('Gap')?.['line-style']).toBe('dashed');
+    await expect(lineStyle('Gap')?.['line-color']).toBe('#eb5757');
   },
 };
 

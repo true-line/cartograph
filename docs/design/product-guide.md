@@ -95,8 +95,9 @@ Present on every surface:
   (Workspace), **Fix links** (Gaps & Drift), **Drafts** (Spec Workbench),
   **Explore** (Atlas) and **Ask** (Agent Chats), each with its name under
   its icon. **Settings** sits at the bottom, below the command palette
-  launcher. Flows, Provenance & Eval and Jobs light Explore and open from
-  the palette or their shortcut. The first eight surfaces keep
+  launcher. Explore has four tabs: **Map** (Atlas), **Flows**, **Sources**
+  (Provenance & Eval) and **Activity** (Jobs); all four light Explore and
+  also open from the palette or their shortcut. The first eight surfaces keep
   `Cmd+1`–`Cmd+8` on macOS and `Ctrl+1`–`Ctrl+8` on Windows.
 - **Header** with breadcrumb, the loaded system's name and the Help entry.
 - **Status bar** with the egress figure and background activity.

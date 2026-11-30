@@ -1,5 +1,7 @@
 # Flow Inspector
 
+Open **Explore** in the left rail and pick the **Flows** tab.
+
 Traces every user-action flow the graph supports: screens, HTTP endpoints,
 externally published channels, extension contexts, and extension keyboard
 commands. Each hop records the tier, confidence, and evidence that resolved

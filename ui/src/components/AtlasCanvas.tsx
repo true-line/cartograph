@@ -299,13 +299,20 @@ function elementsFor(scene: AtlasScene, overlay: boolean): cytoscape.ElementDefi
         label: `${tierCode(edge.props)} ${edge.label}`,
         tier,
       },
-      classes: overlay ? `tier-${tier.toLowerCase()}` : 'tier-neutral',
+      classes: `${overlay ? `tier-${tier.toLowerCase()}` : 'tier-neutral'} ${edgeLineClass(tier)}`,
     };
   });
   return [...bandParents, ...nodeElements, ...edgeElements];
 }
 
 /** Exported so its cluster-tile rules are pinned by a story test (#244). */
+/** An edge's line style follows its confidence whether or not the colour
+ *  overlay is on, so a solid line is always a confirmed one (R-INT-2,
+ *  AC-2005). */
+export function edgeLineClass(tier: Tier): string {
+  return `line-${tier.toLowerCase()}`;
+}
+
 export const CY_STYLE: cytoscape.StylesheetStyle[] = [
   {
     selector: 'node',
@@ -366,6 +373,14 @@ export const CY_STYLE: cytoscape.StylesheetStyle[] = [
       'target-arrow-color': '#eb5757',
       'line-style': 'dashed',
     },
+  },
+  // Line style is the cue that does not depend on colour or on the overlay:
+  // solid = confirmed, dotted = likely, dashed = guess, red dashed = gap.
+  { selector: 'edge.line-inferredstrong', style: { 'line-style': 'dotted' } },
+  { selector: 'edge.line-inferredweak', style: { 'line-style': 'dashed' } },
+  {
+    selector: 'edge.line-gap',
+    style: { 'line-style': 'dashed', 'line-color': '#eb5757', 'target-arrow-color': '#eb5757' },
   },
   {
     selector: '.kind-box',

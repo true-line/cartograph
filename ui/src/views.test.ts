@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { RAIL_ITEMS, RAIL_SETTINGS, railSurface, SURFACES, type SurfaceView } from './views';
+import { EXPLORE_TABS, exploreTab, RAIL_ITEMS, RAIL_SETTINGS, railSurface, SURFACES, type SurfaceView } from './views';
 
 // AC-2001: the rail is five named steps plus Settings, and every view lights
 // the step it belongs to.
@@ -35,5 +35,14 @@ describe('rail', () => {
     expect(SURFACES.slice(0, 8).map((surface) => surface.id)).toEqual([
       'workspace', 'atlas', 'flows', 'spec', 'gaps', 'prov', 'jobs', 'settings',
     ]);
+  });
+
+  // AC-2005: Explore's tabs are exactly the views that light Explore.
+  it('gives Explore one tab per view it lights', () => {
+    expect(EXPLORE_TABS.map((tab) => tab.label)).toEqual(['Map', 'Flows', 'Sources', 'Activity']);
+    const explore = RAIL_ITEMS.find((item) => item.label === 'Explore');
+    expect(EXPLORE_TABS.map((tab) => tab.id)).toEqual(explore?.views);
+    expect(exploreTab('prov')?.label).toBe('Sources');
+    expect(exploreTab('workspace')).toBeNull();
   });
 });
