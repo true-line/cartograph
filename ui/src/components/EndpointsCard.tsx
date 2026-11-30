@@ -20,7 +20,7 @@ export function EndpointsCard({ endpoints, onSelect }: EndpointsCardProps) {
               <button type="button" className="endpoint-row" onClick={() => onSelect(ep)}>
                 <span className="endpoint-method">{String(ep.props.method ?? '?')}</span>
                 <span className="endpoint-path">{String(ep.props.path ?? ep.id)}</span>
-                <TierBadge tier={ep.props.prov?.confidence_tier ?? 'Gap'} />
+                <TierBadge tier={ep.props.prov?.confidence_tier ?? 'Gap'} producer={ep.props.prov?.tier} />
               </button>
             </li>
           ))}

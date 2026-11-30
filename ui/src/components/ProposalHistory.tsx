@@ -54,7 +54,7 @@ export function ProposalHistory({
                       ? `Accepted${recordStates?.get(proposal.proposal_id) ? ` · ${recordStates.get(proposal.proposal_id)?.state}` : ''}`
                       : proposal.review_decision === 'rejected' ? 'Rejected' : 'Pending review'}
                   </strong>
-                  <TierBadge tier={proposal.provenance.confidence_tier} />
+                  <TierBadge tier={proposal.provenance.confidence_tier} producer={proposal.provenance.tier} />
                 </div>
                 <p><code>{proposal.source_id}</code> —{proposal.edge_label}→ <code>{proposal.target_id}</code></p>
                 {proposal.review_decision === 'accepted' && (

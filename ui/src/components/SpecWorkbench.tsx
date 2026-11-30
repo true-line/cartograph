@@ -20,7 +20,7 @@ import {
 } from './SpecDiagramView';
 import { renderArtifactMarkdown } from '../markdownView';
 import { TierBadge, methodLabel } from './TierBadge';
-import { plainTierText } from '../tierLabels';
+import { plainTierText, useShowTierCodes } from '../tierLabels';
 import { CuratedSection } from './CuratedSection';
 import { SectionDocumentView } from './SectionDocumentView';
 import type { SectionDocumentViewProps } from './SectionDocumentView';
@@ -144,6 +144,7 @@ export function SpecWorkbench({
   onSelectNode,
   onSelectEdge,
 }: SpecWorkbenchProps) {
+  const showTierCodes = useShowTierCodes();
   const [selectedId, setSelectedId] = useState('');
   const [artifactView, setArtifactView] = useState<'rendered' | 'source'>('rendered');
   const [notes, setNotes] = useState<Record<string, string>>({});
@@ -513,7 +514,7 @@ export function SpecWorkbench({
                                     </button>
                                   ))}
                                   <span className="spec-lock-note">
-                                    {plainTierText('Confirmed', provenance.tier)} — locked, read-only
+                                    {plainTierText('Confirmed', provenance.tier, showTierCodes)} — locked, read-only
                                   </span>
                                 </div>
                               </div>

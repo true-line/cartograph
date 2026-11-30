@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, fn, userEvent, within } from 'storybook/test';
+import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
+import { writeShowTierCodes } from '../tierLabels';
 import type { SpecArtifact, SpecAssertion, SpecBundle, SpecViewBundle } from '../store';
 import { STRUCTURED_VIEW_UNAVAILABLE_NOTICE } from './SpecDiagramView';
 import { SpecWorkbench } from './SpecWorkbench';
@@ -401,6 +402,14 @@ export const ConfirmedBlocksAreLockedNotHidden: Story = {
       await expect(control).toHaveAttribute('aria-disabled', 'true');
     }
     await expect(locked.getByText('Confirmed in code · T0 — locked, read-only')).toBeInTheDocument();
+    // AC-2000: the lock note follows "Show tier codes" like every badge.
+    try {
+      writeShowTierCodes(false);
+      await waitFor(() => expect(locked.getByText('Confirmed in code — locked, read-only')).toBeInTheDocument());
+    } finally {
+      writeShowTierCodes(true);
+    }
+    await waitFor(() => expect(locked.getByText('Confirmed in code · T0 — locked, read-only')).toBeInTheDocument());
 
     const curatable = within(
       canvas.getByText('ADR: asynchronous fulfillment').closest('li') as HTMLElement,
