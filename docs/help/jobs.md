@@ -1,5 +1,7 @@
 # Jobs
 
+Open **Explore** in the left rail and pick the **Activity** tab.
+
 Every recovery, escalation, and batch run is a durable job with stages,
 progress, cancel, retry, and resume. **Clear finished** removes done, failed,
 and cancelled rows, plus interrupted rows whose investigation has already

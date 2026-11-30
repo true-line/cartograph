@@ -1,5 +1,7 @@
 # Provenance & Eval
 
+Open **Explore** in the left rail and pick the **Sources** tab.
+
 Where the honesty is measured: tier distribution, per-extractor coverage
 (files in scope vs files with facts), eval gates for the semantic tier, and
 re-ingest history with whole-graph content hashes — determinism observable

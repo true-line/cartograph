@@ -1,5 +1,7 @@
 # Atlas
 
+Open **Explore** in the left rail and pick the **Map** tab. A one-line key above the map says what each line style means.
+
 The unified graph, read-only, in five architecture bands (Infrastructure →
 Cloud → Server code → Events → Client code) at deterministic positions.
 "Server code" and "Client code" are recovered source, not machines. Past a
