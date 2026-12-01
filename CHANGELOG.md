@@ -1,5 +1,21 @@
 # cartograph
 
+## 0.82.0
+
+### Minor Changes
+
+- 3570f23: Drafts now leads with the review of what agents drafted: progress, the sections that need you, and one draft at a time in plain sentences with Accept and Return to agent. Ids are behind "Show ids", and the documents and export options are behind "Show details".
+- c8f580c: Explore now has four tabs: Map, Flows, Sources and Activity. Each says what it is for, the Map has a one-line key to its lines, and a button opens Fix links when links are missing.
+- 14f56e4: Fix links now leads with a queue: one missing link at a time, the agent suggestion for it with its own tier, and Accept, Not right or Skip. The full register is behind "Show details".
+- 1ec1e91: The left rail now shows five named steps in working order (Home, Fix links, Drafts, Explore, Ask) with Settings at the bottom. Flows, Provenance & Eval and Jobs open from the command palette or their shortcuts, which are unchanged.
+- 6cb946d: Confidence is now named in plain words across the app: Confirmed in code, Seen running, Likely, Guess and Missing link. The tier code (T0 to T3, GAP) stays beside each label as a small grey suffix, and Settings has a "Show tier codes" choice.
+- 7243e5c: Workspace is now a "what's next" home: one status sentence, one main action and a short Next up list (fix missing links, review agent suggestions, export). The outcome, tier counts, document cards and project tools are behind "Show details".
+
+### Patch Changes
+
+- 9aae563: On the Map, a line that stands for the links to a closed group is now a thick line with its own entry in the key, so it no longer looks like a "likely" link.
+- 4640770: First-run help now covers installing on Windows (x64 and ARM64) and where provider keys are stored there.
+
 ## 0.81.0
 
 ### Minor Changes
