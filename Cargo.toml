@@ -52,7 +52,7 @@ usearch = { version = "2.26", default-features = false }
 regex = "1"
 # Every wasmtime 50 default feature except `cache`: the host never configures the
 # on-disk compilation cache, and that feature alone pulls the zstd chain.
-wasmtime = { version = "50.0.3", default-features = false, features = [
+wasmtime = { version = "51.0.0", default-features = false, features = [
   "anyhow", "async", "backtrace", "gc", "gc-copying", "gc-drc", "gc-null", "wat",
   "profiling", "parallel-compilation", "cranelift", "pooling-allocator", "demangle",
   "addr2line", "coredump", "debug-builtins", "runtime", "component-model",
