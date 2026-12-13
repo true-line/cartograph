@@ -12,7 +12,7 @@ const DOCKERFILE: &str = "Dockerfile";
 
 /// Capture a package manifest, a Dockerfile and a TS file, read the
 /// toolchain from the capture, and stage its receipts.
-fn walk(root: &Path, name: &str) -> (Vec<MintedReceipt>, Vec<String>) {
+pub(super) fn walk(root: &Path, name: &str) -> (Vec<MintedReceipt>, Vec<String>) {
     std::fs::write(
         root.join(MANIFEST),
         format!("{{\"name\": \"{name}\", \"dependencies\": {{\"react\": \"18\"}}}}\n"),
