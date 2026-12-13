@@ -6524,7 +6524,7 @@ Used by:
 - aws-lc-sys 0.45.0 — https://github.com/aws/aws-lc-rs
 - blake3 1.8.7 — https://github.com/BLAKE3-team/BLAKE3
 - constant_time_eq 0.4.2 — https://github.com/cesarb/constant_time_eq
-- cranelift-assembler-x64 0.137.3
+- cranelift-assembler-x64 0.137.4
 - cranelift-bitset 0.137.4 — https://github.com/bytecodealliance/wasmtime
 - cxx 1.0.197 — https://github.com/dtolnay/cxx
 - cxxbridge-macro 1.0.197 — https://github.com/dtolnay/cxx
@@ -6593,7 +6593,7 @@ Used by:
 - vecmap-rs 0.2.5 — https://github.com/martinohmann/vecmap-rs
 - wasmtime-internal-component-macro 50.0.4 — https://github.com/bytecodealliance/wasmtime
 - wasmtime-internal-component-util 50.0.4 — https://github.com/bytecodealliance/wasmtime
-- wasmtime-internal-core 50.0.3
+- wasmtime-internal-core 50.0.4
 - wasmtime-internal-jit-debug 50.0.4 — https://github.com/bytecodealliance/wasmtime
 - wasmtime-internal-jit-icache-coherence 50.0.4 — https://github.com/bytecodealliance/wasmtime
 - wasmtime-internal-versioned-export-macros 50.0.4 — https://github.com/bytecodealliance/wasmtime
