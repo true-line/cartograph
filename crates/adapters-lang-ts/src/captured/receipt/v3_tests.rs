@@ -495,6 +495,62 @@ fn reader_pins_match_the_ingest_manifest() {
     );
 }
 
+// AC-1029, AC-1536: receipts minted while the workspace pinned serde_json
+// 1.0.154 keep validating after the bump past RUSTSEC-2026-0649, -0650 and
+// -0659, under the v4 contract and the v3 lane contract alike, and keep their
+// original receipt IDs; new receipts record the current pin and an arbitrary
+// pin is still rejected.
+#[test]
+fn json_parser_contracts_accept_the_frozen_pre_advisory_pin() {
+    for version in [3, 4] {
+        for grammar in [Grammar::Toolchain, Grammar::ApiDocs, Grammar::Adr] {
+            let current = contract(version, grammar).unwrap();
+            assert_eq!(current.parser_package, "serde_json@1.0.157");
+            assert!(
+                current
+                    .parser_package_legacy
+                    .contains(&"serde_json@1.0.154")
+            );
+            assert!(
+                !current
+                    .parser_package_legacy
+                    .contains(&current.parser_package)
+            );
+        }
+    }
+
+    let directory = tempfile::tempdir().unwrap();
+    let (minted, _) = super::super::toolchain_walk_tests::walk(directory.path(), "web");
+    let original = minted[0].to_receipt().unwrap();
+    assert_eq!(original.content.schema_version, 4);
+    assert_eq!(original.content.parser_package, "serde_json@1.0.157");
+
+    let v3_contract = contract(3, Grammar::Toolchain).unwrap();
+    let mut v3 = original.clone();
+    v3.content.schema_version = 3;
+    v3.content.producer_contract = v3_contract.producer.into();
+    v3.content.input_closure = InputClosure::Legacy(LegacyClosure::InputClosureNotEstablished);
+    v3.receipt_id = content_id(&v3.content).unwrap();
+    v3.validate().unwrap();
+
+    for current in [original, v3] {
+        let mut legacy = current.clone();
+        legacy.content.parser_package = "serde_json@1.0.154".into();
+        legacy.receipt_id = content_id(&legacy.content).unwrap();
+        assert_ne!(legacy.receipt_id, current.receipt_id);
+        let wire = serde_json::to_string(&legacy).unwrap();
+        let loaded = Receipt::from_json(&wire).unwrap();
+        assert_eq!(loaded.receipt_id, legacy.receipt_id);
+        assert_eq!(loaded, legacy);
+
+        let mut arbitrary = current.clone();
+        arbitrary.content.parser_package = "serde_json@9.9.9".into();
+        arbitrary.receipt_id = content_id(&arbitrary.content).unwrap();
+        assert!(arbitrary.validate().is_err());
+        assert!(Receipt::from_json(&serde_json::to_string(&arbitrary).unwrap()).is_err());
+    }
+}
+
 // AC-1536: the toolchain reader's TOML and JSON parsers are pinned exactly
 // in their manifests, as its closures record them.
 #[test]

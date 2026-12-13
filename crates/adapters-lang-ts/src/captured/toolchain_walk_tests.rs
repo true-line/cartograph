@@ -12,7 +12,7 @@ const DOCKERFILE: &str = "Dockerfile";
 
 /// Capture a package manifest, a Dockerfile and a TS file, read the
 /// toolchain from the capture, and stage its receipts.
-fn walk(root: &Path, name: &str) -> (Vec<MintedReceipt>, Vec<String>) {
+pub(super) fn walk(root: &Path, name: &str) -> (Vec<MintedReceipt>, Vec<String>) {
     std::fs::write(
         root.join(MANIFEST),
         format!("{{\"name\": \"{name}\", \"dependencies\": {{\"react\": \"18\"}}}}\n"),
@@ -117,7 +117,7 @@ fn toolchain_receipts_are_established_on_the_reader_closure() {
     }
     assert_eq!(record.parameters.walk_policy, TOOLCHAIN_WALK_POLICY);
     assert_eq!(record.producer_contract, "t0.toolchain/declared-v2");
-    for pin in ["toml@1.1.6", "serde_json@1.0.154"] {
+    for pin in ["toml@1.1.6", "serde_json@1.0.157"] {
         assert!(
             record.producer_packages.contains(&pin.to_string()),
             "{pin}: {:?}",
