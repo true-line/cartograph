@@ -495,6 +495,27 @@ fn reader_pins_match_the_ingest_manifest() {
     );
 }
 
+// AC-1029, AC-1536: receipts minted while the workspace pinned serde_json
+// 1.0.154 keep validating after the bump past RUSTSEC-2026-0649, -0650 and
+// -0659; new receipts record the current pin.
+#[test]
+fn json_parser_contracts_accept_the_frozen_pre_advisory_pin() {
+    for grammar in [Grammar::Toolchain, Grammar::ApiDocs, Grammar::Adr] {
+        let current = contract(4, grammar).unwrap();
+        assert_eq!(current.parser_package, "serde_json@1.0.157");
+        assert!(
+            current
+                .parser_package_legacy
+                .contains(&"serde_json@1.0.154")
+        );
+        assert!(
+            !current
+                .parser_package_legacy
+                .contains(&current.parser_package)
+        );
+    }
+}
+
 // AC-1536: the toolchain reader's TOML and JSON parsers are pinned exactly
 // in their manifests, as its closures record them.
 #[test]
