@@ -25,7 +25,7 @@ work-packets = { workspace = true }
 # Exact, as Toolchain closures pin it (AC-1536).
 toml = "=1.1.6"
 # Span-preserving YAML for declared schedule files (#770).
-tree-sitter = "=0.27.2"
+tree-sitter = "=0.27.3"
 # Exact, as Pipeline receipts record it (AC-1528).
 tree-sitter-yaml = "=0.7.2"
 # The `__main__` argument dispatch of a scheduled Python entry (#779).

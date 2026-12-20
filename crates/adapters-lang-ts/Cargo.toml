@@ -24,7 +24,7 @@ serde_json = { workspace = true }
 serde = { workspace = true }
 toml = "1.1"
 thiserror = { workspace = true }
-tree-sitter = "=0.27.2"
+tree-sitter = "=0.27.3"
 tree-sitter-typescript = "=0.23.2"
 streaming-iterator = "0.1"
 cap-std = "4.0.3"
