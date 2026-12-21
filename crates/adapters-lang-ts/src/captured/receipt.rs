@@ -386,7 +386,7 @@ fn contract(version: u32, grammar: Grammar) -> Result<Contract, CapturedError> {
                 domain: b"cartograph:tool-primary-receipt:v2\0",
                 grammar_package: TOML_PACKAGE,
                 parser_package: JSON_PACKAGE,
-                parser_package_legacy: &[],
+                parser_package_legacy: JSON_PACKAGE_LEGACY,
             });
         }
         (4, Grammar::ApiDocs) => {
@@ -396,7 +396,7 @@ fn contract(version: u32, grammar: Grammar) -> Result<Contract, CapturedError> {
                 domain: b"cartograph:apidoc-primary-receipt:v2\0",
                 grammar_package: TOML_PACKAGE,
                 parser_package: JSON_PACKAGE,
-                parser_package_legacy: &[],
+                parser_package_legacy: JSON_PACKAGE_LEGACY,
             });
         }
         (4, Grammar::Adr) => {
@@ -406,7 +406,7 @@ fn contract(version: u32, grammar: Grammar) -> Result<Contract, CapturedError> {
                 domain: b"cartograph:adr-primary-receipt:v2\0",
                 grammar_package: ADR_MARKDOWN_RULE,
                 parser_package: JSON_PACKAGE,
-                parser_package_legacy: &[],
+                parser_package_legacy: JSON_PACKAGE_LEGACY,
             });
         }
         (4, Grammar::Environment) => {
@@ -508,7 +508,7 @@ fn contract(version: u32, grammar: Grammar) -> Result<Contract, CapturedError> {
             domain: b"cartograph:tool-primary-receipt:v1\0",
             grammar_package: TOML_PACKAGE,
             parser_package: JSON_PACKAGE,
-            parser_package_legacy: &[],
+            parser_package_legacy: JSON_PACKAGE_LEGACY,
         }),
         // Declared API references and their config, read by the API
         // reference loader (AC-1538): Markdown, OpenAPI JSON and TOML.
@@ -518,7 +518,7 @@ fn contract(version: u32, grammar: Grammar) -> Result<Contract, CapturedError> {
             domain: b"cartograph:apidoc-primary-receipt:v1\0",
             grammar_package: TOML_PACKAGE,
             parser_package: JSON_PACKAGE,
-            parser_package_legacy: &[],
+            parser_package_legacy: JSON_PACKAGE_LEGACY,
         }),
         // Decision records, read by the found-ADR reader (AC-1540).
         Grammar::Adr => Some(Contract {
@@ -527,7 +527,7 @@ fn contract(version: u32, grammar: Grammar) -> Result<Contract, CapturedError> {
             domain: b"cartograph:adr-primary-receipt:v1\0",
             grammar_package: ADR_MARKDOWN_RULE,
             parser_package: JSON_PACKAGE,
-            parser_package_legacy: &[],
+            parser_package_legacy: JSON_PACKAGE_LEGACY,
         }),
         // Compose, kustomize, Kubernetes, Helm and settings files, read by
         // the environment reader (AC-1530).
@@ -639,7 +639,10 @@ const YAML_GRAMMAR_PACKAGE: &str = "tree-sitter-yaml@0.7.2";
 // parser pins (crates/ingest and the workspace manifest);
 // `toolchain_pins_match_the_manifests` keeps them in step.
 const TOML_PACKAGE: &str = "toml@1.1.6";
-const JSON_PACKAGE: &str = "serde_json@1.0.154";
+const JSON_PACKAGE: &str = "serde_json@1.0.157";
+// Receipts minted while the workspace pinned serde_json 1.0.154, before the
+// bump past RUSTSEC-2026-0649, -0650 and -0659, keep validating (AC-1029).
+const JSON_PACKAGE_LEGACY: &[&str] = &["serde_json@1.0.154"];
 // The found-ADR reader parses Markdown fields and inline code by its own
 // line rules (crates/spec), versioned here as its grammar; its identity
 // bytes are JSON (AC-1540).

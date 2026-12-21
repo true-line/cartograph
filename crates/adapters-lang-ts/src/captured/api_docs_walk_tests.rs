@@ -119,7 +119,7 @@ fn api_doc_receipts_are_established_on_the_loader_closure() {
     }
     assert_eq!(record.parameters.walk_policy, API_DOCS_WALK_POLICY);
     assert_eq!(record.producer_contract, "t0.api-contract/declared-v2");
-    for pin in ["toml@1.1.6", "serde_json@1.0.154"] {
+    for pin in ["toml@1.1.6", "serde_json@1.0.157"] {
         assert!(
             record.producer_packages.contains(&pin.to_string()),
             "{pin}: {:?}",
