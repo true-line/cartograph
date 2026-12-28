@@ -243,7 +243,9 @@ fn clone_into_new(
     let mut builder = git2::build::RepoBuilder::new();
     builder.fetch_options(fetch).with_checkout(deferred);
     if let Some(branch) = &branch {
-        builder.branch(branch);
+        builder
+            .branch(branch)
+            .map_err(|e| classify_git_error(clone_url, e, token.is_some()))?;
     }
     builder.remote_create(|repo, name, url| {
         // Working-tree paths past MAX_PATH check out on Windows (a no-op

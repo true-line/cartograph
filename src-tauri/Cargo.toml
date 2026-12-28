@@ -31,7 +31,7 @@ sha2 = "0.11.1"
 # Already in the dependency graph via tauri/wry; canonicalize without the
 # Windows \\?\ verbatim prefix at the storage boundary (#225).
 dunce = "1"
-git2 = { version = "0.21", default-features = false, features = ["https", "vendored-libgit2", "vendored-openssl"] }
+git2 = { version = "0.22", default-features = false, features = ["https", "vendored-libgit2", "vendored-openssl"] }
 serde = { workspace = true }
 serde_json = { workspace = true }
 thiserror = { workspace = true }
