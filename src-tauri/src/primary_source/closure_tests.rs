@@ -9,7 +9,7 @@ fn closure_for(source: &RegisteredSource, capture: &Capture) -> InputClosureV1 {
     InputClosureV1::new(
         "t0.adapter-ts/direct-lexical-v4",
         vec![
-            "tree-sitter@0.27.2".into(),
+            "tree-sitter@0.27.3".into(),
             "tree-sitter-typescript@0.23.2".into(),
         ],
         ClosureParameters {

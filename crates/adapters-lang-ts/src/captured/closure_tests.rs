@@ -34,7 +34,7 @@ fn parameters() -> ClosureParameters {
 
 fn packages() -> Vec<String> {
     vec![
-        "tree-sitter@0.27.2".into(),
+        "tree-sitter@0.27.3".into(),
         "tree-sitter-typescript@0.23.2".into(),
     ]
 }

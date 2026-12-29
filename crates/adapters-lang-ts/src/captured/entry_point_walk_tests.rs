@@ -121,7 +121,7 @@ fn entry_point_receipts_are_established_on_the_reader_closure() {
         "tree-sitter-kotlin-ng@1.1.0",
         "tree-sitter-rust@0.24.2",
         "tree-sitter-yaml@0.7.2",
-        "tree-sitter@0.27.2",
+        "tree-sitter@0.27.3",
     ] {
         assert!(
             record.producer_packages.contains(&pin.to_string()),
