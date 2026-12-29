@@ -9597,7 +9597,7 @@ Cartograph bundles the following npm packages in its web UI. Each is used
 under the terms of its declared license. This list is generated from the
 production dependency tree of `ui/package-lock.json`; do not edit by hand.
 
-## @fontsource/inter 5.3.0
+## @fontsource/inter 5.3.2
 
 License: OFL-1.1
 
@@ -9697,7 +9697,7 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 ```
 
-## @fontsource/jetbrains-mono 5.3.0
+## @fontsource/jetbrains-mono 5.3.1
 
 License: OFL-1.1
 
@@ -9797,7 +9797,7 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 ```
 
-## @tauri-apps/api 2.12.5
+## @tauri-apps/api 2.13.0
 
 License: Apache-2.0 OR MIT
 
@@ -9981,7 +9981,7 @@ License: Apache-2.0 OR MIT
    END OF TERMS AND CONDITIONS
 ```
 
-## @types/react 19.3.0
+## @types/react 19.3.4
 
 License: MIT
 
@@ -10035,7 +10035,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-## cytoscape 3.35.0
+## cytoscape 3.35.1
 
 License: MIT
 
@@ -10061,7 +10061,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-## material-symbols 0.49.0
+## material-symbols 0.51.0
 
 License: Apache-2.0
 
@@ -10382,7 +10382,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-## zustand 5.1.0
+## zustand 5.1.1
 
 License: MIT
 
