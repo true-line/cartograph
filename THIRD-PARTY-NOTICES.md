@@ -1772,7 +1772,7 @@ Used by:
 ## Apache License 2.0
 
 Used by:
-- json-patch 4.2.0 — https://github.com/idubrov/json-patch
+- json-patch 5.0.0 — https://github.com/idubrov/json-patch
 
 ```
                                  Apache License
@@ -2205,7 +2205,7 @@ Used by:
 ## Apache License 2.0
 
 Used by:
-- jsonptr 0.7.1 — https://github.com/chanced/jsonptr
+- jsonptr 0.8.2 — https://github.com/chanced/jsonptr
 
 ```
                                  Apache License
@@ -4563,7 +4563,7 @@ Used by:
 - hashbrown 0.16.1 — https://github.com/rust-lang/hashbrown
 - hashbrown 0.17.1 — https://github.com/rust-lang/hashbrown
 - heck 0.5.0 — https://github.com/withoutboats/heck
-- html5ever 0.39.0 — https://github.com/servo/html5ever
+- html5ever 0.40.1 — https://github.com/servo/html5ever
 - httparse 1.10.1 — https://github.com/seanmonstar/httparse
 - hyper-rustls 0.27.9 — https://github.com/rustls/hyper-rustls
 - id-arena 2.3.0 — https://github.com/fitzgen/id-arena
@@ -4580,9 +4580,9 @@ Used by:
 - libz-sys 1.1.33 — https://github.com/rust-lang/libz-sys
 - lock_api 0.4.14 — https://github.com/Amanieu/parking_lot
 - log 0.4.33 — https://github.com/rust-lang/log
-- markup5ever 0.39.0 — https://github.com/servo/html5ever
+- markup5ever 0.40.0 — https://github.com/servo/html5ever
 - mime 0.3.17 — https://github.com/hyperium/mime
-- muda 0.20.0 — https://github.com/tauri-apps/muda
+- muda 0.22.3 — https://github.com/tauri-apps/muda
 - object 0.40.0 — https://github.com/gimli-rs/object
 - once_cell 1.21.4 — https://github.com/matklad/once_cell
 - parking_lot 0.12.5 — https://github.com/Amanieu/parking_lot
@@ -4599,18 +4599,18 @@ Used by:
 - ring 0.17.14 — https://github.com/briansmith/ring
 - rustc-demangle 0.1.28 — https://github.com/rust-lang/rustc-demangle
 - rustix-linux-procfs 0.1.1 — https://github.com/sunfishcode/rustix-linux-procfs
-- rustix 1.1.6 — https://github.com/bytecodealliance/rustix
-- rustls 0.23.46 — https://github.com/rustls/rustls
+- rustix 1.1.7 — https://github.com/bytecodealliance/rustix
+- rustls 0.23.49 — https://github.com/rustls/rustls
 - scopeguard 1.2.0 — https://github.com/bluss/scopeguard
 - security-framework-sys 2.17.0 — https://github.com/kornelski/rust-security-framework
 - security-framework 3.7.0 — https://github.com/kornelski/rust-security-framework
 - serde_with 3.21.0 — https://github.com/jonasbb/serde_with/
 - serde_with_macros 3.21.0 — https://github.com/jonasbb/serde_with/
-- servo_arc 0.4.3 — https://github.com/servo/stylo
+- servo_arc 0.5.0 — https://github.com/servo/stylo
 - smallvec 1.15.2 — https://github.com/servo/rust-smallvec
-- socket2 0.6.5 — https://github.com/rust-lang/socket2
+- socket2 0.6.7 — https://github.com/rust-lang/socket2
 - stable_deref_trait 1.2.1 — https://github.com/storyyeller/stable_deref_trait
-- string_cache 0.9.0 — https://github.com/servo/string-cache
+- string_cache 0.11.0 — https://github.com/servo/string-cache
 - tempfile 3.27.0 — https://github.com/Stebalien/tempfile
 - tendril 0.5.0 — https://github.com/servo/html5ever
 - unicode-width 0.2.2 — https://github.com/unicode-rs/unicode-width
@@ -4624,11 +4624,11 @@ Used by:
 - wasmprinter 0.261.0 — https://github.com/bytecodealliance/wasm-tools/tree/main/crates/wasmprinter
 - wast 262.0.0 — https://github.com/bytecodealliance/wasm-tools/tree/main/crates/wast
 - wat 1.262.0 — https://github.com/bytecodealliance/wasm-tools/tree/main/crates/wat
-- web_atoms 0.2.5 — https://github.com/servo/html5ever
+- web_atoms 0.3.0 — https://github.com/servo/html5ever
 - window-vibrancy 0.8.1 — https://github.com/tauri-apps/tauri-plugin-vibrancy
 - wit-component 0.261.0 — https://github.com/bytecodealliance/wasm-tools/tree/main/crates/wit-component
 - wit-parser 0.261.0 — https://github.com/bytecodealliance/wasm-tools/tree/main/crates/wit-parser
-- wry 0.57.0 — https://github.com/tauri-apps/wry
+- wry 0.58.2 — https://github.com/tauri-apps/wry
 
 ```
                               Apache License
@@ -5047,8 +5047,8 @@ limitations under the License.
 ## Apache License 2.0
 
 Used by:
-- bit-set 0.8.0 — https://github.com/contain-rs/bit-set
-- bit-vec 0.8.0 — https://github.com/contain-rs/bit-vec
+- bit-set 0.11.1 — https://github.com/contain-rs/bit-vec
+- bit-vec 0.10.2 — https://github.com/contain-rs/bit-vec
 
 ```
                               Apache License
@@ -5270,7 +5270,7 @@ Used by:
 - digest 0.11.3 — https://github.com/RustCrypto/traits
 - hybrid-array 0.4.15 — https://github.com/RustCrypto/hybrid-array
 - sha2 0.10.9 — https://github.com/RustCrypto/hashes
-- sha2 0.11.1 — https://github.com/RustCrypto/hashes
+- sha2 0.11.3 — https://github.com/RustCrypto/hashes
 
 ```
                               Apache License
@@ -5678,7 +5678,7 @@ APPENDIX: How to apply the Apache License to your work.
 Used by:
 - getrandom 0.2.17 — https://github.com/rust-random/getrandom
 - getrandom 0.3.4 — https://github.com/rust-random/getrandom
-- getrandom 0.4.3 — https://github.com/rust-random/getrandom
+- getrandom 0.4.4 — https://github.com/rust-random/getrandom
 
 ```
                               Apache License
@@ -5888,7 +5888,7 @@ limitations under the License.
 ## Apache License 2.0
 
 Used by:
-- cargo-platform 0.1.9 — https://github.com/rust-lang/cargo
+- cargo-platform 0.3.5 — https://github.com/rust-lang/cargo
 
 ```
                               Apache License
@@ -6099,7 +6099,7 @@ limitations under the License.
 
 Used by:
 - dpi 0.1.2 — https://github.com/rust-windowing/winit
-- tao 0.37.1 — https://github.com/tauri-apps/tao
+- tao 0.38.0 — https://github.com/tauri-apps/tao
 
 ```
 Apache License
@@ -6522,8 +6522,8 @@ Used by:
 - anyhow 1.0.103 — https://github.com/dtolnay/anyhow
 - async-trait 0.1.89 — https://github.com/dtolnay/async-trait
 - aws-lc-sys 0.45.0 — https://github.com/aws/aws-lc-rs
-- blake3 1.8.7 — https://github.com/BLAKE3-team/BLAKE3
-- constant_time_eq 0.4.2 — https://github.com/cesarb/constant_time_eq
+- blake3 1.8.9 — https://github.com/BLAKE3-team/BLAKE3
+- constant_time_eq 0.6.2 — https://codeberg.org/cesarb/constant_time_eq
 - cranelift-assembler-x64 0.137.5
 - cranelift-bitset 0.137.5 — https://github.com/bytecodealliance/wasmtime
 - cxx 1.0.197 — https://github.com/dtolnay/cxx
@@ -6541,7 +6541,7 @@ Used by:
 - hcl-primitives 0.1.12 — https://github.com/martinohmann/hcl-rs
 - ident_case 1.0.1 — https://github.com/TedDriggs/ident_case
 - itoa 1.0.18 — https://github.com/dtolnay/itoa
-- libc 0.2.186 — https://github.com/rust-lang/libc
+- libc 0.2.192 — https://github.com/rust-lang/libc
 - link-cplusplus 1.0.12 — https://github.com/dtolnay/link-cplusplus
 - mach2 0.6.0 — https://github.com/JohnTitor/mach2
 - miniz_oxide 0.8.9 — https://github.com/Frommi/miniz_oxide/tree/master/miniz_oxide
@@ -6573,16 +6573,16 @@ Used by:
 - syn 2.0.118 — https://github.com/dtolnay/syn
 - syn 3.0.9 — https://github.com/dtolnay/syn
 - sync_wrapper 1.0.2 — https://github.com/Actyx/sync_wrapper
-- tauri-codegen 2.7.6 — https://github.com/tauri-apps/tauri
-- tauri-macros 2.7.6 — https://github.com/tauri-apps/tauri
-- tauri-runtime-wry 2.12.5 — https://github.com/tauri-apps/tauri
-- tauri-runtime 2.12.4 — https://github.com/tauri-apps/tauri
-- tauri-utils 2.10.4 — https://github.com/tauri-apps/tauri
-- tauri 2.12.7 — https://github.com/tauri-apps/tauri
+- tauri-codegen 2.8.1 — https://github.com/tauri-apps/tauri
+- tauri-macros 2.8.1 — https://github.com/tauri-apps/tauri
+- tauri-runtime-wry 2.14.0 — https://github.com/tauri-apps/tauri
+- tauri-runtime 2.13.1 — https://github.com/tauri-apps/tauri
+- tauri-utils 2.11.1 — https://github.com/tauri-apps/tauri
+- tauri 2.13.1 — https://github.com/tauri-apps/tauri
 - thiserror-impl 1.0.69 — https://github.com/dtolnay/thiserror
-- thiserror-impl 2.0.21 — https://github.com/dtolnay/thiserror
+- thiserror-impl 2.0.24 — https://github.com/dtolnay/thiserror
 - thiserror 1.0.69 — https://github.com/dtolnay/thiserror
-- thiserror 2.0.21 — https://github.com/dtolnay/thiserror
+- thiserror 2.0.24 — https://github.com/dtolnay/thiserror
 - time-core 0.1.9 — https://github.com/time-rs/time
 - time-macros 0.2.31 — https://github.com/time-rs/time
 - time 0.3.53 — https://github.com/time-rs/time
@@ -6969,7 +6969,7 @@ DEALINGS IN THE SOFTWARE.
 ## MIT License
 
 Used by:
-- mio 1.2.1 — https://github.com/tokio-rs/mio
+- mio 1.2.6 — https://github.com/tokio-rs/mio
 
 ```
 Copyright (c) 2014 Carl Lerche and other MIO contributors
@@ -7732,7 +7732,7 @@ SOFTWARE.
 ## MIT License
 
 Used by:
-- dom_query 0.28.0 — https://github.com/niklak/dom_query
+- dom_query 0.30.1 — https://github.com/niklak/dom_query
 
 ```
 MIT License
@@ -7803,7 +7803,7 @@ USE OR OTHER DEALINGS IN THE SOFTWARE.
 ## MIT License
 
 Used by:
-- tokio 1.54.1 — https://github.com/tokio-rs/tokio
+- tokio 1.55.0 — https://github.com/tokio-rs/tokio
 
 ```
 MIT License
@@ -7863,7 +7863,7 @@ SOFTWARE.
 ## MIT License
 
 Used by:
-- cargo_metadata 0.19.2 — https://github.com/oli-obk/cargo_metadata
+- cargo_metadata 0.23.1 — https://github.com/oli-obk/cargo_metadata
 - zmij 1.0.21 — https://github.com/dtolnay/zmij
 
 ```
@@ -7953,10 +7953,10 @@ SOFTWARE.
 ## MIT License
 
 Used by:
-- phf 0.13.1 — https://github.com/rust-phf/rust-phf
-- phf_generator 0.13.1 — https://github.com/rust-phf/rust-phf
-- phf_macros 0.13.1 — https://github.com/rust-phf/rust-phf
-- phf_shared 0.13.1 — https://github.com/rust-phf/rust-phf
+- phf 0.14.0 — https://github.com/rust-phf/rust-phf
+- phf_generator 0.14.0 — https://github.com/rust-phf/rust-phf
+- phf_macros 0.14.0 — https://github.com/rust-phf/rust-phf
+- phf_shared 0.14.0 — https://github.com/rust-phf/rust-phf
 
 ```
 The MIT License (MIT)
@@ -7987,8 +7987,8 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 Used by:
 - aho-corasick 1.1.4 — https://github.com/BurntSushi/aho-corasick
 - byteorder 1.5.0 — https://github.com/BurntSushi/byteorder
-- globset 0.4.19 — https://github.com/BurntSushi/ripgrep/tree/master/crates/globset
-- ignore 0.4.34 — https://github.com/BurntSushi/ripgrep/tree/master/crates/ignore
+- globset 0.4.22 — https://github.com/BurntSushi/ripgrep/tree/master/crates/globset
+- ignore 0.4.35 — https://github.com/BurntSushi/ripgrep/tree/master/crates/ignore
 - memchr 2.8.2 — https://github.com/BurntSushi/memchr
 - termcolor 1.4.1 — https://github.com/BurntSushi/termcolor
 - walkdir 2.5.0 — https://github.com/BurntSushi/walkdir
@@ -8206,7 +8206,7 @@ SOFTWARE.
 
 Used by:
 - tree-sitter-language 0.1.9 — https://github.com/tree-sitter/tree-sitter
-- tree-sitter 0.27.2 — https://github.com/tree-sitter/tree-sitter
+- tree-sitter 0.27.3 — https://github.com/tree-sitter/tree-sitter
 
 ```
 The MIT License (MIT)
@@ -8680,7 +8680,7 @@ Exhibit B - "Incompatible With Secondary Licenses" Notice
 
 Used by:
 - cssparser-macros 0.7.1 — https://github.com/servo/rust-cssparser
-- cssparser 0.37.0 — https://github.com/servo/rust-cssparser
+- cssparser 0.38.0 — https://github.com/servo/rust-cssparser
 
 ```
 Mozilla Public License Version 2.0
@@ -9063,7 +9063,7 @@ Exhibit B - "Incompatible With Secondary Licenses" Notice
 
 Used by:
 - option-ext 0.2.0 — https://github.com/soc/option-ext.git
-- selectors 0.38.0 — https://github.com/servo/stylo
+- selectors 0.41.0 — https://github.com/servo/stylo
 
 ```
 Mozilla Public License Version 2.0

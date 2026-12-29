@@ -219,7 +219,7 @@ fn captured_definition_receipt_v2_covers_every_source_occurrence() {
     // pin, not a stale frozen value, so 0.26- and 0.27-produced receipts are
     // genuinely distinguishable in hashed content.
     assert_eq!(receipt.content.parser_package, PARSER_PACKAGE);
-    assert_eq!(PARSER_PACKAGE, "tree-sitter@0.27.2");
+    assert_eq!(PARSER_PACKAGE, "tree-sitter@0.27.3");
     assert!(receipt.matches_node(node));
     let rule = GuardedExitEvidence::from_value(node.props["rule"].clone()).unwrap();
     let definitions = rule.local_definitions.as_ref().unwrap();
@@ -322,7 +322,7 @@ fn receipt_v2_accepts_frozen_pre_upgrade_parser_pin_but_rejects_arbitrary_value(
     // must not.
     let (_dir, _capture, facts, receipts) = captured(CODE);
     let (_, original) = rule_receipt(&facts, &receipts);
-    assert_eq!(original.content.parser_package, "tree-sitter@0.27.2");
+    assert_eq!(original.content.parser_package, "tree-sitter@0.27.3");
 
     let mut legacy = original.clone();
     legacy.content.schema_version = 2;
@@ -365,6 +365,44 @@ fn receipt_v2_accepts_frozen_pre_upgrade_parser_pin_but_rejects_arbitrary_value(
                 .unwrap()
                 .parser_package_legacy
                 .contains(&"tree-sitter@0.27.0")
+        );
+    }
+
+    // Receipts persisted while the adapters pinned tree-sitter 0.27.2 keep
+    // validating after the bump to 0.27.3, in every tree-sitter lane.
+    let mut v3_previous = original.clone();
+    v3_previous.content.parser_package = "tree-sitter@0.27.2".into();
+    v3_previous.receipt_id = content_id(&v3_previous.content).unwrap();
+    assert_ne!(v3_previous.receipt_id, original.receipt_id);
+    let wire = serde_json::to_string(&v3_previous).unwrap();
+    assert_eq!(Receipt::from_json(&wire).unwrap(), v3_previous);
+    let mut v2_previous = legacy.clone();
+    v2_previous.content.parser_package = "tree-sitter@0.27.2".into();
+    v2_previous.receipt_id = content_id(&v2_previous.content).unwrap();
+    v2_previous.validate().unwrap();
+    for (version, grammar) in [
+        (3, Grammar::Python),
+        (3, Grammar::Go),
+        (3, Grammar::Java),
+        (3, Grammar::Rust),
+        (3, Grammar::Kotlin),
+        (3, Grammar::Pipeline),
+        (3, Grammar::Schedule),
+        (3, Grammar::EntryPoint),
+        (3, Grammar::Environment),
+        (4, Grammar::TypeScript),
+        (4, Grammar::Tsx),
+        (4, Grammar::Pipeline),
+        (4, Grammar::Schedule),
+        (4, Grammar::EntryPoint),
+        (4, Grammar::Environment),
+    ] {
+        let current = contract(version, grammar).unwrap();
+        assert_eq!(current.parser_package, PARSER_PACKAGE);
+        assert!(
+            current
+                .parser_package_legacy
+                .contains(&"tree-sitter@0.27.2")
         );
     }
 

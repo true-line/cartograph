@@ -356,7 +356,7 @@ fn contract(version: u32, grammar: Grammar) -> Result<Contract, CapturedError> {
                 domain: b"cartograph:pipe-primary-receipt:v2\0",
                 grammar_package: YAML_GRAMMAR_PACKAGE,
                 parser_package: PARSER_PACKAGE,
-                parser_package_legacy: &[],
+                parser_package_legacy: PARSER_PACKAGE_LEGACY,
             });
         }
         (4, Grammar::Schedule) => {
@@ -366,7 +366,7 @@ fn contract(version: u32, grammar: Grammar) -> Result<Contract, CapturedError> {
                 domain: b"cartograph:sched-primary-receipt:v2\0",
                 grammar_package: YAML_GRAMMAR_PACKAGE,
                 parser_package: PARSER_PACKAGE,
-                parser_package_legacy: &[],
+                parser_package_legacy: PARSER_PACKAGE_LEGACY,
             });
         }
         (4, Grammar::EntryPoint) => {
@@ -376,7 +376,7 @@ fn contract(version: u32, grammar: Grammar) -> Result<Contract, CapturedError> {
                 domain: b"cartograph:entry-primary-receipt:v2\0",
                 grammar_package: PYTHON_GRAMMAR_PACKAGE,
                 parser_package: PARSER_PACKAGE,
-                parser_package_legacy: &[],
+                parser_package_legacy: PARSER_PACKAGE_LEGACY,
             });
         }
         (4, Grammar::Toolchain) => {
@@ -416,7 +416,7 @@ fn contract(version: u32, grammar: Grammar) -> Result<Contract, CapturedError> {
                 domain: b"cartograph:env-primary-receipt:v2\0",
                 grammar_package: YAML_GRAMMAR_PACKAGE,
                 parser_package: PARSER_PACKAGE,
-                parser_package_legacy: &[],
+                parser_package_legacy: PARSER_PACKAGE_LEGACY,
             });
         }
         _ => {}
@@ -428,7 +428,7 @@ fn contract(version: u32, grammar: Grammar) -> Result<Contract, CapturedError> {
             domain: b"cartograph:py-primary-receipt:v1\0",
             grammar_package: PYTHON_GRAMMAR_PACKAGE,
             parser_package: PARSER_PACKAGE,
-            parser_package_legacy: &[],
+            parser_package_legacy: PARSER_PACKAGE_LEGACY,
         }),
         Grammar::Go => Some(Contract {
             prefix: "go-primary-v1:",
@@ -436,7 +436,7 @@ fn contract(version: u32, grammar: Grammar) -> Result<Contract, CapturedError> {
             domain: b"cartograph:go-primary-receipt:v1\0",
             grammar_package: GO_GRAMMAR_PACKAGE,
             parser_package: PARSER_PACKAGE,
-            parser_package_legacy: &[],
+            parser_package_legacy: PARSER_PACKAGE_LEGACY,
         }),
         Grammar::Java => Some(Contract {
             prefix: "java-primary-v1:",
@@ -444,7 +444,7 @@ fn contract(version: u32, grammar: Grammar) -> Result<Contract, CapturedError> {
             domain: b"cartograph:java-primary-receipt:v1\0",
             grammar_package: JAVA_GRAMMAR_PACKAGE,
             parser_package: PARSER_PACKAGE,
-            parser_package_legacy: &[],
+            parser_package_legacy: PARSER_PACKAGE_LEGACY,
         }),
         Grammar::Rust => Some(Contract {
             prefix: "rs-primary-v1:",
@@ -452,7 +452,7 @@ fn contract(version: u32, grammar: Grammar) -> Result<Contract, CapturedError> {
             domain: b"cartograph:rs-primary-receipt:v1\0",
             grammar_package: RUST_GRAMMAR_PACKAGE,
             parser_package: PARSER_PACKAGE,
-            parser_package_legacy: &[],
+            parser_package_legacy: PARSER_PACKAGE_LEGACY,
         }),
         Grammar::Kotlin => Some(Contract {
             prefix: "kt-primary-v1:",
@@ -460,7 +460,7 @@ fn contract(version: u32, grammar: Grammar) -> Result<Contract, CapturedError> {
             domain: b"cartograph:kt-primary-receipt:v1\0",
             grammar_package: KOTLIN_GRAMMAR_PACKAGE,
             parser_package: PARSER_PACKAGE,
-            parser_package_legacy: &[],
+            parser_package_legacy: PARSER_PACKAGE_LEGACY,
         }),
         Grammar::Terraform => Some(Contract {
             prefix: "tf-primary-v1:",
@@ -478,7 +478,7 @@ fn contract(version: u32, grammar: Grammar) -> Result<Contract, CapturedError> {
             domain: b"cartograph:pipe-primary-receipt:v1\0",
             grammar_package: YAML_GRAMMAR_PACKAGE,
             parser_package: PARSER_PACKAGE,
-            parser_package_legacy: &[],
+            parser_package_legacy: PARSER_PACKAGE_LEGACY,
         }),
         // Schedule files, read by the schedule reader (AC-1532), whatever
         // their paths select.
@@ -488,7 +488,7 @@ fn contract(version: u32, grammar: Grammar) -> Result<Contract, CapturedError> {
             domain: b"cartograph:sched-primary-receipt:v1\0",
             grammar_package: YAML_GRAMMAR_PACKAGE,
             parser_package: PARSER_PACKAGE,
-            parser_package_legacy: &[],
+            parser_package_legacy: PARSER_PACKAGE_LEGACY,
         }),
         // Process starts, read by the entry-point reader (AC-1534),
         // whatever their paths select.
@@ -498,7 +498,7 @@ fn contract(version: u32, grammar: Grammar) -> Result<Contract, CapturedError> {
             domain: b"cartograph:entry-primary-receipt:v1\0",
             grammar_package: PYTHON_GRAMMAR_PACKAGE,
             parser_package: PARSER_PACKAGE,
-            parser_package_legacy: &[],
+            parser_package_legacy: PARSER_PACKAGE_LEGACY,
         }),
         // Config files, read by the toolchain reader (AC-1536), whatever
         // their paths select.
@@ -537,7 +537,7 @@ fn contract(version: u32, grammar: Grammar) -> Result<Contract, CapturedError> {
             domain: b"cartograph:env-primary-receipt:v1\0",
             grammar_package: YAML_GRAMMAR_PACKAGE,
             parser_package: PARSER_PACKAGE,
-            parser_package_legacy: &[],
+            parser_package_legacy: PARSER_PACKAGE_LEGACY,
         }),
         Grammar::ObservedInput => Some(Contract {
             prefix: "obs-input-v1:",
@@ -574,7 +574,11 @@ fn contract(version: u32, grammar: Grammar) -> Result<Contract, CapturedError> {
             // Receipts minted before the tree-sitter 0.27 upgrade recorded
             // this pin under the same v2 contract, and later ones recorded
             // 0.27.0 while 0.27.2 was linked; they must keep validating.
-            parser_package_legacy: &["tree-sitter@0.26.12", "tree-sitter@0.27.0"],
+            parser_package_legacy: &[
+                "tree-sitter@0.26.12",
+                "tree-sitter@0.27.0",
+                "tree-sitter@0.27.2",
+            ],
         }),
         3 => Ok(Contract {
             prefix: "ts-primary-v3:",
@@ -583,8 +587,9 @@ fn contract(version: u32, grammar: Grammar) -> Result<Contract, CapturedError> {
             grammar_package: GRAMMAR_PACKAGE,
             parser_package: PARSER_PACKAGE,
             // Receipts minted while the recorded pin lagged the linked
-            // 0.27.2 parser (AC-1029) must keep validating.
-            parser_package_legacy: &["tree-sitter@0.27.0"],
+            // 0.27.2 parser (AC-1029), or recorded 0.27.2 before the bump to
+            // 0.27.3, must keep validating.
+            parser_package_legacy: &["tree-sitter@0.27.0", "tree-sitter@0.27.2"],
         }),
         // v3's compact form with an input closure state (ADR-0072 slice 5).
         4 => Ok(Contract {
@@ -593,7 +598,7 @@ fn contract(version: u32, grammar: Grammar) -> Result<Contract, CapturedError> {
             domain: b"cartograph:ts-primary-receipt:v4\0",
             grammar_package: GRAMMAR_PACKAGE,
             parser_package: PARSER_PACKAGE,
-            parser_package_legacy: &[],
+            parser_package_legacy: PARSER_PACKAGE_LEGACY,
         }),
         _ => Err(CapturedError::Invalid("receipt contract version")),
     }
@@ -619,7 +624,10 @@ const GRAMMAR_PACKAGE: &str = "tree-sitter-typescript@0.23.2";
 // `lane_pins_match_the_adapter_manifests` keeps them in step. Receipts
 // minted while this read `tree-sitter@0.27.0` (the code linked 0.27.2) stay
 // valid through each contract's legacy list (AC-1029).
-const PARSER_PACKAGE: &str = "tree-sitter@0.27.2";
+const PARSER_PACKAGE: &str = "tree-sitter@0.27.3";
+// Receipts minted while the adapters pinned tree-sitter 0.27.2 keep
+// validating in every lane that parses with it (AC-1029).
+const PARSER_PACKAGE_LEGACY: &[&str] = &["tree-sitter@0.27.2"];
 // The Python adapter's exact grammar pin (crates/adapters-lang-python).
 const PYTHON_GRAMMAR_PACKAGE: &str = "tree-sitter-python@0.25.0";
 // The Go adapter's exact grammar pin (crates/adapters-lang-go).
