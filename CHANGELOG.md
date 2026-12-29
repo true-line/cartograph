@@ -1,5 +1,13 @@
 # cartograph
 
+## 0.82.2
+
+### Patch Changes
+
+- e752a2c: Update Tauri to 2.13, tree-sitter to 0.27.3, rustls, tokio and other Rust libraries. Receipts recorded under the earlier tree-sitter pin keep validating.
+- c231fa8: Update the interface's fonts, icons, graph view and state libraries.
+- 599803d: Update the plugin sandbox to Wasmtime 51.0.2 and the bundle reader to base64 0.23.
+
 ## 0.82.1
 
 ### Patch Changes
