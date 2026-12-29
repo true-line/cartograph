@@ -1,5 +1,12 @@
 # cartograph
 
+## 0.82.1
+
+### Patch Changes
+
+- f3adcbf: Update cross-spawn in the bundled agent runtime to 7.1.2, which fixes a command-injection issue when spawning commands on Windows.
+- 2e139f3: Update serde_json, Wasmtime, git2 and the QUIC transport past the December RustSec advisories, and move off yanked serde and pin-project-lite releases. Receipts recorded under the earlier serde_json pin keep validating.
+
 ## 0.82.0
 
 ### Minor Changes
